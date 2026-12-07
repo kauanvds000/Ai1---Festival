@@ -149,6 +149,19 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
+  /* ---------- 4b. Fotos dos artistas ---------- */
+  // Se a foto de um artista ainda não estiver na pasta img/artistas,
+  // mostra uma silhueta no lugar da imagem partida.
+  function semFoto(img) { img.src = 'img/artistas/sem-foto.svg'; }
+
+  document.querySelectorAll('.artista img').forEach(function (img) {
+    if (img.complete && img.naturalWidth === 0) {
+      semFoto(img);                       // já falhou antes do script correr
+    } else {
+      img.addEventListener('error', function () { semFoto(img); });
+    }
+  });
+
   /* ---------- 5. Mapa interativo ---------- */
   const mapa = document.querySelector('.mapa__container');
   const tooltip = document.getElementById('mapaTooltip');
