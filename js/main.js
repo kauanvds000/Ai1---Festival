@@ -2,11 +2,11 @@
    ROCK IN VISEU — JavaScript Principal (js/main.js)
    Funcionalidades implementadas:
    1. Data e hora atual em tempo real (todas as páginas - Req. 1c)
-   2. Contagem decrescente dinâmica para o início do festival
-   3. Menu de navegação responsivo com submenus (PC e telemóvel - Req. 1b)
-   4. Slider/Carrossel automático com controlos e pausa no hover (Req. 1a)
-   5. Separadores (tabs) interativos da agenda por palco
-   6. Mapa interativo do recinto em SVG com tooltip dinâmico
+   1b. Contagem decrescente dinâmica para o início do festival
+   2. Menu de navegação responsivo com submenus (PC e telemóvel - Req. 1b)
+   3. Slider/Carrossel automático com controlos e pausa no hover (Req. 1a)
+   4. Separadores (tabs) interativos da agenda por palco e fallback de fotos
+   5. Mapa interativo do recinto em SVG com tooltip dinâmico
    ========================================================= */
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -275,24 +275,27 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   /* ---------------------------------------------------------
-     5. MAPA INTERATIVO DO RECINTO (SVG)
-     Apresenta um balão informativo (tooltip) que acompanha o
-     cursor ao passar pelas zonas clicáveis do recinto.
+     4b. FALLBACK DAS FOTOGRAFIAS DOS ARTISTAS
+     Se a foto de um artista ainda não estiver na pasta img/artistas,
+     mostra uma silhueta padrão no lugar da imagem partida.
      --------------------------------------------------------- */
-  /* ---------- 4b. Fotos dos artistas ---------- */
-  // Se a foto de um artista ainda não estiver na pasta img/artistas,
-  // mostra uma silhueta no lugar da imagem partida.
-  function semFoto(img) { img.src = 'img/artistas/sem-foto.svg'; }
+  function semFoto(img) {
+    img.src = 'img/artistas/sem-foto.svg';
+  }
 
   document.querySelectorAll('.artista img').forEach(function (img) {
     if (img.complete && img.naturalWidth === 0) {
-      semFoto(img);                       // já falhou antes do script correr
+      semFoto(img); // Já falhou antes do script correr
     } else {
       img.addEventListener('error', function () { semFoto(img); });
     }
   });
 
-  /* ---------- 5. Mapa interativo ---------- */
+  /* ---------------------------------------------------------
+     5. MAPA INTERATIVO DO RECINTO (SVG)
+     Apresenta um balão informativo (tooltip) que acompanha o
+     cursor ao passar pelas zonas clicáveis do recinto.
+     --------------------------------------------------------- */
   const mapa = document.querySelector('.mapa__container');
   const tooltip = document.getElementById('mapaTooltip');
   const feedbackMapa = document.getElementById('mapaFeedback');
@@ -341,9 +344,17 @@ document.addEventListener('DOMContentLoaded', function () {
 
       // Para zonas informativas sem hiperligação (Restauração e Loja Oficial)
       if (!zona.matches('a')) {
-        zona.addEventListener('click', function () {
+        const mostrarFeedback = function () {
           if (feedbackMapa) {
             feedbackMapa.textContent = nome + ': ' + TEXTOS[nome] + '.';
+          }
+        };
+
+        zona.addEventListener('click', mostrarFeedback);
+        zona.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            mostrarFeedback();
           }
         });
       }
