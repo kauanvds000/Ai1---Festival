@@ -53,10 +53,12 @@ document.addEventListener('DOMContentLoaded', function () {
   /* ---------- 2. Menu de navegação ---------- */
   const menuToggle = document.getElementById('menuToggle');
   const navs = document.querySelectorAll('.nav');
+  const header = document.querySelector('.header');
   const MOBILE = 896; // corresponde a 56rem no CSS
 
   function fecharMenu() {
     navs.forEach(function (n) { n.classList.remove('aberto'); });
+    header.classList.remove('menu-aberto');
     if (menuToggle) {
       menuToggle.classList.remove('aberto');
       menuToggle.setAttribute('aria-expanded', 'false');
@@ -68,6 +70,7 @@ document.addEventListener('DOMContentLoaded', function () {
     menuToggle.addEventListener('click', function () {
       const aberto = menuToggle.classList.toggle('aberto');
       navs.forEach(function (n) { n.classList.toggle('aberto', aberto); });
+      header.classList.toggle('menu-aberto', aberto); // fundo mais escuro com o menu aberto
       menuToggle.setAttribute('aria-expanded', aberto);
     });
   }

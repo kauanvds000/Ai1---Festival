@@ -81,12 +81,12 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 
 
 /* ---------- 3. Faixa da contagem ---------- */
-.topbar { background: var(--laranja); color: var(--noite); padding: 0.45rem 0; text-align: center; }
+.topbar { background: var(--laranja); color: var(--noite); padding: 0.3rem 0; text-align: center; }
 .contagem {
   font-family: var(--fonte-titulo);
   font-weight: 700;
-  font-size: clamp(1.1rem, 2.4vw, 1.45rem);
-  letter-spacing: 0.02em;
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+  letter-spacing: 0.03em;
 }
 .contagem strong { font-weight: 900; font-variant-numeric: tabular-nums; }
 
@@ -96,8 +96,11 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--noite);
-  border-bottom: 1px solid var(--linha);
+  /* translúcido: cor escura com 55% de opacidade + desfoque do que está por trás */
+  background: rgba(7, 11, 20, 0.55);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(243, 238, 230, 0.1);
 }
 .header__inner {
   display: grid;
@@ -127,7 +130,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   transition: color 0.2s, background 0.2s;
 }
 /* hover pedido no enunciado: muda a cor da letra e do fundo */
-.nav__link:hover, .nav__link.ativo { color: var(--laranja); background: var(--azul); }
+.nav__link:hover, .nav__link.ativo { color: var(--laranja); background: rgba(243, 238, 230, 0.08); }
 .tem-sub > .nav__link::after { content: ' ▾'; font-size: 0.75em; color: var(--cinza); }
 
 .submenu {
@@ -135,7 +138,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   top: 100%;
   min-width: 12rem;
   padding: 0.4rem;
-  background: var(--azul);
+  background: rgba(15, 27, 52, 0.85);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--linha);
   border-radius: 0.4rem;
   opacity: 0;
@@ -178,8 +183,8 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   position: relative;
   display: flex;
   align-items: flex-end;
-  height: calc(100vh - 7rem);     /* ecrã inteiro menos faixa e cabeçalho */
-  min-height: 34rem;
+  margin-top: -4.5rem;              /* sobe para ficar por baixo do cabeçalho translúcido */
+  min-height: calc(100vh - 2rem);   /* ecrã inteiro menos a faixa da contagem */
   overflow: hidden;
 }
 
@@ -195,11 +200,12 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   position: absolute;
   inset: 0;
   background:
+    linear-gradient(180deg, rgba(7, 11, 20, 0.6) 0%, rgba(7, 11, 20, 0) 20%),
     linear-gradient(90deg, rgba(7, 11, 20, 0.9) 0%, rgba(7, 11, 20, 0.35) 60%, rgba(7, 11, 20, 0) 100%),
     linear-gradient(0deg, rgba(7, 11, 20, 0.95) 0%, rgba(7, 11, 20, 0) 50%);
 }
 
-.intro__texto { position: relative; padding-bottom: 6.5rem; }
+.intro__texto { position: relative; padding: 8rem 0 6.5rem; }
 .intro__desc { max-width: 38rem; animation: entrada 0.9s ease both; }
 
 .intro__desc .etiqueta { color: var(--laranja); font-weight: 600; }
@@ -523,8 +529,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   .tem-sub:hover .submenu { max-height: 0; }
   .tem-sub.aberto .submenu { max-height: 15rem; padding: 0.3rem; }
 
-  .intro { height: auto; min-height: calc(100vh - 7rem); }
-  .intro__texto { padding-top: 5rem; }
+  .header.menu-aberto { background: rgba(7, 11, 20, 0.95); }
   .slider::after { background: linear-gradient(0deg, rgba(7, 11, 20, 0.95) 20%, rgba(7, 11, 20, 0.55) 100%); }
   .intro__numeros { gap: 1.25rem; flex-wrap: wrap; }
   .numero strong { font-size: 1.8rem; }
