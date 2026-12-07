@@ -93,12 +93,14 @@ document.addEventListener('DOMContentLoaded', function () {
   const menuToggle = document.getElementById('menuToggle');
   const navs = document.querySelectorAll('.nav');
   const itensComSub = document.querySelectorAll('.tem-sub');
+  const header = document.querySelector('.header');
   const MOBILE = 896; // Corresponde ao breakpoint @media (max-width: 56rem)
 
   /** Fecha o menu mobile e todos os submenus abertos */
   function fecharMenu() {
     navs.forEach(function (n) { n.classList.remove('aberto'); });
     itensComSub.forEach(function (item) { item.classList.remove('aberto'); });
+    if (header) header.classList.remove('menu-aberto');
     if (menuToggle) {
       menuToggle.classList.remove('aberto');
       menuToggle.setAttribute('aria-expanded', 'false');
@@ -110,6 +112,7 @@ document.addEventListener('DOMContentLoaded', function () {
     menuToggle.addEventListener('click', function () {
       const aberto = menuToggle.classList.toggle('aberto');
       navs.forEach(function (n) { n.classList.toggle('aberto', aberto); });
+      if (header) header.classList.toggle('menu-aberto', aberto); // fundo mais escuro com o menu aberto
       menuToggle.setAttribute('aria-expanded', String(aberto));
       if (!aberto) {
         itensComSub.forEach(function (item) { item.classList.remove('aberto'); });

@@ -6,7 +6,7 @@
   <meta name="description" content="Rock in Viseu — um dia inteiro de rock em Viseu, a 10 de dezembro.">
   <title>Rock in Viseu 2026 | Festival de Música</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -93,17 +93,16 @@
       <!-- Descrição por cima do carrossel -->
       <div class="wrapper intro__texto">
         <article class="intro__desc">
-          <p class="etiqueta">Quinta-feira · 10 Dezembro 2026</p>
+          <p class="etiqueta">Quinta-feira, 10 de dezembro de 2026</p>
           <h1>Rock in Viseu</h1>
-          <p>Um dia inteiro dedicado ao rock, no coração de Viseu. Do fim da tarde até de madrugada, dois palcos recebem alguns dos maiores nomes do rock internacional e português.</p>
-          <p>Além dos concertos, há zona de restauração com street food da região, loja oficial e diversões para descansar entre bandas.</p>
-          <a href="bilhetes.html" class="btn">Comprar Bilhete</a>
+          <p>Um dia inteiro de rock no coração de Viseu. Do fim da tarde até de madrugada, dois palcos com alguns dos maiores nomes do rock internacional e português.</p>
+          <a href="bilhetes.html" class="btn">Comprar bilhete</a>
         </article>
         <aside class="intro__numeros">
           <div class="numero"><strong>1</strong><span>dia</span></div>
           <div class="numero"><strong>8</strong><span>artistas</span></div>
           <div class="numero"><strong>2</strong><span>palcos</span></div>
-          <div class="numero"><strong>30k</strong><span>pessoas</span></div>
+          <div class="numero"><strong>30 mil</strong><span>pessoas</span></div>
         </aside>
       </div>
 
@@ -118,33 +117,30 @@
     <!-- ===== SECÇÃO 2: Cabeças de cartaz ===== -->
     <section class="cartaz" id="cartaz">
       <div class="wrapper">
-        <h2 class="titulo titulo--claro">Cabeças de Cartaz</h2>
+        <h2 class="titulo">Cabeças de cartaz</h2>
 
         <div class="tabs" role="tablist">
           <button class="tab ativo" data-palco="viseu" role="tab">Palco Viseu</button>
           <button class="tab" data-palco="dao" role="tab">Palco Dão</button>
         </div>
 
+        <!-- Cartaz em estilo "poster": cabeça de cartaz em grande, restantes por baixo -->
         <div class="cartaz__dia ativo" data-palco="viseu">
-          <article class="artista artista--headliner" style="--cor: #ff6a1a">
-            <span class="artista__hora">Palco Viseu · 00h00</span>
-            <h3>Foo Fighters</h3>
-            <p>Rock alternativo · EUA</p>
-          </article>
-          <article class="artista" style="--cor: #3d8bff"><span class="artista__hora">Palco Viseu · 22h15</span><h3>Linkin Park</h3><p>Rock alternativo · EUA</p></article>
-          <article class="artista" style="--cor: #ff8c1a"><span class="artista__hora">Palco Viseu · 20h30</span><h3>Arctic Monkeys</h3><p>Indie rock · Reino Unido</p></article>
-          <article class="artista" style="--cor: #e8430c"><span class="artista__hora">Palco Viseu · 19h00</span><h3>Xutos &amp; Pontapés</h3><p>Rock português</p></article>
+          <h3 class="lineup__principal">Foo Fighters <span>00h00</span></h3>
+          <ul class="lineup__lista">
+            <li>Linkin Park <span>22h15</span></li>
+            <li>Arctic Monkeys <span>20h30</span></li>
+            <li>Xutos &amp; Pontapés <span>19h00</span></li>
+          </ul>
         </div>
 
         <div class="cartaz__dia" data-palco="dao">
-          <article class="artista artista--headliner" style="--cor: #3d8bff">
-            <span class="artista__hora">Palco Dão · 23h00</span>
-            <h3>Moonspell</h3>
-            <p>Metal · Portugal</p>
-          </article>
-          <article class="artista" style="--cor: #ff6a1a"><span class="artista__hora">Palco Dão · 21h30</span><h3>The Hives</h3><p>Garage rock · Suécia</p></article>
-          <article class="artista" style="--cor: #1d4ed8"><span class="artista__hora">Palco Dão · 20h00</span><h3>Capitão Fausto</h3><p>Indie rock · Portugal</p></article>
-          <article class="artista" style="--cor: #ffb347"><span class="artista__hora">Palco Dão · 18h30</span><h3>Linda Martini</h3><p>Rock alternativo · Portugal</p></article>
+          <h3 class="lineup__principal">Moonspell <span>23h00</span></h3>
+          <ul class="lineup__lista">
+            <li>The Hives <span>21h30</span></li>
+            <li>Capitão Fausto <span>20h00</span></li>
+            <li>Linda Martini <span>18h30</span></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -152,7 +148,7 @@
     <!-- ===== SECÇÃO 3: Mapa interativo do recinto ===== -->
     <section class="mapa" id="mapa">
       <div class="wrapper">
-        <h2 class="titulo">Mapa do Recinto</h2>
+        <h2 class="titulo">Mapa do recinto</h2>
         <p class="mapa__intro">Passa o rato pelas zonas assinaladas. Clica no <strong>palco</strong> para comprar o teu bilhete.</p>
 
         <div class="mapa__container">
@@ -207,7 +203,7 @@
     <!-- ===== SECÇÃO 4: Patrocinadores ===== -->
     <section class="parceiros">
       <div class="wrapper">
-        <h2 class="parceiros__titulo">Patrocinadores Oficiais</h2>
+        <h2 class="parceiros__titulo">Patrocinadores</h2>
         <ul class="parceiros__lista">
           <li>Município de Viseu</li>
           <li>Viseu Street Food</li>
@@ -266,8 +262,8 @@
       </nav>
     </div>
     <!-- Data e hora atual (obrigatório em todas as páginas) -->
-    <p class="relogio footer__relogio" id="relogio" aria-live="polite">--</p>
-    <p class="footer__copy">&copy; 2026 Rock in Viseu · Projeto académico (cartaz fictício) — Aplicações para a Internet I, ESTGV</p>
+    <p class="wrapper footer__relogio" id="relogio" aria-live="polite">--</p>
+    <p class="wrapper footer__copy">&copy; 2026 Rock in Viseu · Projeto académico (cartaz fictício) — Aplicações para a Internet I, ESTGV</p>
   </footer>
 
   <script src="js/main.js"></script>
