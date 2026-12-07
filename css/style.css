@@ -382,21 +382,69 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .cor--fixo { background: var(--noite); border: 1px solid var(--cinza); }
 
 
-/* ---------- 8. Secção 4 — Patrocinadores ---------- */
-.parceiros { background: var(--azul); }
-.parceiros__titulo { font-size: 1rem; font-weight: 600; color: var(--cinza); margin-bottom: 1.5rem; }
-.parceiros__lista {
+/* ---------- Estilos Compactos para Patrocinadores & Parceiros ---------- */
+.parceiros {
+  background: var(--azul);
+}
+
+.parceiros__container-compacto {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 1.5rem;
+}
+
+.parceiros__bloco {
+  background: rgba(7, 11, 20, 0.45);
+  border: 1px solid var(--linha);
+  border-radius: 0.6rem;
+  padding: 1.5rem;
+}
+
+.parceiros__bloco h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--cinza);
+  margin-bottom: 1rem;
+}
+
+.parceiros__logos {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem 3rem;
-  font-family: var(--fonte-titulo);
-  font-weight: 700;
-  font-size: 1.6rem;
-  color: #5f6d8a;
+  align-items: center;
+  gap: 1.25rem 2rem;
 }
-.parceiros__lista li { transition: color 0.2s; }
-.parceiros__lista li:hover { color: var(--texto); }
 
+.parceiros__logos a {
+  display: inline-block;
+  opacity: 0.7;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.parceiros__logos a:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+/* Tamanho controlado para as imagens dos logótipos */
+.parceiros__logos img {
+  height: 2.2rem;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1); /* Deixa os logótipos brancos para condizer com o tema */
+}
+
+/* Ajustes para ecrãs mais pequenos (telemóvel) */
+@media (max-width: 56rem) {
+  .parceiros__container-compacto {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .parceiros__logos img {
+    height: 1.8rem;
+  }
+}
 
 /* ---------- 9. Rodapé ---------- */
 .footer { padding: 4rem 0 1.5rem; border-top: 1px solid var(--linha); }

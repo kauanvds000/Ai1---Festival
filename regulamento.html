@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Política de Privacidade e Proteção de Dados do site Rock in Viseu 2026.">
+  <title>Política de Privacidade | Rock in Viseu 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .legal__lista { display: grid; gap: 2rem; max-width: 52rem; }
+    .legal__bloco { padding-top: 1.25rem; border-top: 2px solid var(--laranja); }
+    .legal__bloco h2 {
+      font-family: var(--fonte-titulo);
+      font-weight: 700;
+      font-size: 1.9rem;
+      line-height: 1.1;
+      margin-bottom: 0.65rem;
+    }
+    .legal__bloco p { color: #c3cad8; margin-bottom: 0.6rem; }
+    .legal__bloco ul { list-style: disc; padding-left: 1.35rem; color: #c3cad8; }
+    .legal__bloco li { margin-bottom: 0.35rem; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== FAIXA SUPERIOR: contagem decrescente ===== -->
+  <div class="topbar">
+    <div class="wrapper">
+      <p class="contagem" aria-live="off">
+         Faltam <strong id="cdDias">0</strong> dias,
+        <strong id="cdHoras">00</strong>h <strong id="cdMin">00</strong>m <strong id="cdSeg">00</strong>s
+        para o Rock in Viseu
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== CABEÇALHO: menu à esquerda · logo ao centro · menu à direita ===== -->
+  <header class="header">
+    <div class="wrapper header__inner">
+
+      <nav class="nav nav--esq" aria-label="Menu esquerdo">
+        <ul class="nav__list">
+          <li class="nav__item tem-sub">
+            <a href="index.html#mapa" class="nav__link">Mapa</a>
+            <ul class="submenu">
+              <li><a href="index.html#mapa">Palco Viseu</a></li>
+              <li><a href="index.html#mapa">Restauração</a></li>
+              <li><a href="index.html#mapa">Loja Oficial</a></li>
+            </ul>
+          </li>
+          <li class="nav__item tem-sub">
+            <a href="bilhetes.html" class="nav__link">Bilhetes</a>
+            <ul class="submenu">
+              <li><a href="bilhetes.html#geral">Bilhete Geral</a></li>
+              <li><a href="bilhetes.html#golden">Golden Circle</a></li>
+              <li><a href="bilhetes.html#vip">VIP</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <a href="index.html" class="logo" aria-label="Rock in Viseu — página inicial">ROCK<span>in</span>VISEU</a>
+
+      <nav class="nav nav--dir" aria-label="Menu direito">
+        <ul class="nav__list">
+          <li class="nav__item tem-sub">
+            <a href="noticias.html" class="nav__link">Notícias</a>
+            <ul class="submenu">
+              <li><a href="noticias.html">Últimas Notícias</a></li>
+              <li><a href="contactos.html">Contactos</a></li>
+            </ul>
+          </li>
+          <li class="nav__item">
+            <a href="index.html#cartaz" class="nav__link">Agenda</a>
+          </li>
+        </ul>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="pagina-topo">
+      <div class="wrapper">
+        <h1>Política de Privacidade</h1>
+        <p>Informação sobre o tratamento de dados pessoais no âmbito do Rock in Viseu 2026.</p>
+      </div>
+    </section>
+
+    <section class="pagina-conteudo">
+      <div class="wrapper legal__lista">
+        <article class="legal__bloco">
+          <h2>1. Responsável pelo Tratamento</h2>
+          <p>A organização do <strong>Rock in Viseu 2026</strong>, com sede em 3500 Viseu e contacto através do email <strong>geral@rockinviseu.pt</strong>, respeita a privacidade de todos os utilizadores e compromete-se a proteger os seus dados pessoais em conformidade com o Regulamento Geral sobre a Proteção de Dados (RGPD — Regulamento UE 2016/679).</p>
+        </article>
+
+        <article class="legal__bloco">
+          <h2>2. Dados Recolhidos e Finalidade</h2>
+          <p>Através do formulário disponível na página de Contactos, recolhemos apenas os dados estritamente necessários para responder ao seu pedido:</p>
+          <ul>
+            <li><strong>Nome:</strong> para identificação e personalização da resposta;</li>
+            <li><strong>Email e Telefone:</strong> para contacto de retorno relativamente a pedidos de informação, bilhetes, sugestões, parcerias ou reclamações;</li>
+            <li><strong>Motivo e Mensagem:</strong> para encaminhamento e resolução do assunto apresentado.</li>
+          </ul>
+        </article>
+
+        <article class="legal__bloco">
+          <h2>3. Armazenamento Local (localStorage)</h2>
+          <p>Neste projeto académico, as mensagens submetidas no formulário de contacto são guardadas exclusivamente no armazenamento local do seu navegador (<code>localStorage</code>) sob a chave <code>rockinviseu_contactos</code>, não sendo enviadas para servidores externos.</p>
+          <p>Pode consultar ou eliminar esses registos a qualquer momento diretamente na página de Contactos através do botão «Apagar mensagens» ou limpando os dados do navegador.</p>
+        </article>
+
+        <article class="legal__bloco">
+          <h2>4. Direitos dos Titulares</h2>
+          <p>Nos termos da legislação aplicável, tem o direito de solicitar o acesso, retificação, eliminação ou limitação do tratamento dos seus dados pessoais, bem como de apresentar reclamação junto da Comissão Nacional de Proteção de Dados (CNPD).</p>
+          <p>Para exercer qualquer destes direitos, entra em contacto connosco através de <strong>geral@rockinviseu.pt</strong>.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== RODAPÉ ===== -->
+  <footer class="footer">
+    <div class="wrapper footer__grid">
+      <div>
+        <a href="index.html" class="logo">ROCK<span>in</span>VISEU</a>
+        <p>Um dia inteiro de rock no coração de Viseu.</p>
+        <ul class="social">
+          <li><a href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg>
+          </a></li>
+          <li><a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2.2c-2.7 0-3 0-4 .1C4.9 2.4 2.4 4.9 2.3 8c-.1 1-.1 1.3-.1 4s0 3 .1 4c.1 3.1 2.6 5.6 5.7 5.7 1 .1 1.3.1 4 .1s3 0 4-.1c3.1-.1 5.6-2.6 5.7-5.7.1-1 .1-1.3.1-4s0-3-.1-4c-.1-3.1-2.6-5.6-5.7-5.7-1-.1-1.3-.1-4-.1zm0 1.8c2.6 0 2.9 0 4 .1 2.2.1 3.8 1.7 3.9 3.9.1 1 .1 1.3.1 4s0 2.9-.1 4c-.1 2.2-1.7 3.8-3.9 3.9-1 .1-1.3.1-4 .1s-2.9 0-4-.1c-2.2-.1-3.8-1.7-3.9-3.9C4 14.9 4 14.6 4 12s0-2.9.1-4C4.2 5.8 5.8 4.2 8 4.1c1 0 1.4-.1 4-.1z"/></svg>
+          </a></li>
+          <li><a href="https://www.tiktok.com" target="_blank" rel="noopener" aria-label="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.4a2.9 2.9 0 1 1-2-2.7V9.2a6.3 6.3 0 1 0 5.4 6.2V8.6a8.2 8.2 0 0 0 4.8 1.5V6.7h-1z"/></svg>
+          </a></li>
+          <li><a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>
+          </a></li>
+          <li><a href="https://x.com" target="_blank" rel="noopener" aria-label="X">
+            <svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.2 4.7H5.4l11.3 14.5z"/></svg>
+          </a></li>
+        </ul>
+      </div>
+      <nav aria-label="Links do festival">
+        <h4>Festival</h4>
+        <ul>
+          <li><a href="index.html#cartaz">Agenda</a></li>
+          <li><a href="index.html#mapa">Mapa</a></li>
+          <li><a href="bilhetes.html">Bilhetes</a></li>
+          <li><a href="noticias.html">Notícias</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Links de apoio">
+        <h4>Apoio</h4>
+        <ul>
+          <li><a href="contactos.html">Contactos</a></li>
+          <li><a href="regulamento.html">Regulamento</a></li>
+          <li><a href="politicas.html">Política de Privacidade</a></li>
+          <li><a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a></li>
+        </ul>
+      </nav>
+    </div>
+    <!-- Data e hora atual (obrigatório em todas as páginas) -->
+    <p class="wrapper footer__relogio" id="relogio" aria-live="polite">--</p>
+    <p class="wrapper footer__copy">&copy; 2026 Rock in Viseu · Projeto académico (cartaz fictício) — Aplicações para a Internet I, ESTGV</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
