@@ -1,154 +1,284 @@
 /* =========================================================
-   ROCK IN VISEU — JavaScript principal
-   Relógio · Menu · Slider · Agenda · Mapa interativo
+   ROCK IN VISEU — JavaScript Principal (js/main.js)
+   Funcionalidades implementadas:
+   1. Data e hora atual em tempo real (todas as páginas - Req. 1c)
+   2. Contagem decrescente dinâmica para o início do festival
+   3. Menu de navegação responsivo com submenus (PC e telemóvel - Req. 1b)
+   4. Slider/Carrossel automático com controlos e pausa no hover (Req. 1a)
+   5. Separadores (tabs) interativos da agenda por palco
+   6. Mapa interativo do recinto em SVG com tooltip dinâmico
    ========================================================= */
 
 document.addEventListener('DOMContentLoaded', function () {
 
-  /* ---------- 1. Data e hora atual (presente em todas as páginas) ---------- */
+  /* ---------------------------------------------------------
+     1. DATA E HORA ATUAL (Requisito 1c — todas as páginas)
+     Obtém a data e hora do sistema do cliente (client-side)
+     e atualiza o elemento #relogio no rodapé a cada segundo.
+     --------------------------------------------------------- */
   const relogio = document.getElementById('relogio');
 
   function atualizarRelogio() {
     const agora = new Date();
     const data = agora.toLocaleDateString('pt-PT', {
-      weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'
+      weekday: 'long',
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric'
     });
     const hora = agora.toLocaleTimeString('pt-PT');
-    // primeira letra em maiúscula (ex: "Segunda-feira, 16 de novembro de 2026")
-    relogio.textContent = '🕒 ' + data.charAt(0).toUpperCase() + data.slice(1) + ' · ' + hora;
+
+    // Coloca a primeira letra do dia da semana em maiúscula
+    const dataFormatada = data.charAt(0).toUpperCase() + data.slice(1);
+    relogio.textContent = '🕒 ' + dataFormatada + ' · ' + hora;
   }
+
   if (relogio) {
     atualizarRelogio();
     setInterval(atualizarRelogio, 1000);
   }
 
-  /* ---------- 1b. Contagem decrescente para o festival ---------- */
-  const DATA_FESTIVAL = new Date('2026-12-10T18:00:00'); // 10 de dezembro, abertura das portas
+  /* ---------------------------------------------------------
+     1b. CONTAGEM DECRESCENTE PARA O FESTIVAL
+     Calcula a diferença em milissegundos entre a data atual e
+     o dia do evento (10 de dezembro de 2026 às 18h00).
+     --------------------------------------------------------- */
+  const DATA_FESTIVAL = new Date('2026-12-10T18:00:00');
   const cdDias = document.getElementById('cdDias');
+  const cdHoras = document.getElementById('cdHoras');
+  const cdMin = document.getElementById('cdMin');
+  const cdSeg = document.getElementById('cdSeg');
+  let timerContagem = null;
 
-  function doisDigitos(n) { return String(n).padStart(2, '0'); }
+  /** Formata números inferiores a 10 com zero à esquerda (ex: "09") */
+  function doisDigitos(n) {
+    return String(n).padStart(2, '0');
+  }
 
   function atualizarContagem() {
-    const diff = Math.max(0, DATA_FESTIVAL - new Date()); // em milissegundos
+    const diff = Math.max(0, DATA_FESTIVAL - new Date());
+
+    // Quando o festival começa, substitui o contador e liberta o temporizador
+    if (diff === 0) {
+      const barraContagem = document.querySelector('.contagem');
+      if (barraContagem) {
+        barraContagem.textContent = '🤘 O Rock in Viseu já começou!';
+      }
+      if (timerContagem) clearInterval(timerContagem);
+      return;
+    }
+
     const dias = Math.floor(diff / 86400000);
     const horas = Math.floor((diff % 86400000) / 3600000);
     const min = Math.floor((diff % 3600000) / 60000);
     const seg = Math.floor((diff % 60000) / 1000);
 
     cdDias.textContent = dias;
-    document.getElementById('cdHoras').textContent = doisDigitos(horas);
-    document.getElementById('cdMin').textContent = doisDigitos(min);
-    document.getElementById('cdSeg').textContent = doisDigitos(seg);
-
-    // quando chegar a hora, troca o texto
-    if (diff === 0) {
-      document.querySelector('.contagem').textContent = '🤘 O Rock in Viseu é hoje!';
-    }
+    if (cdHoras) cdHoras.textContent = doisDigitos(horas);
+    if (cdMin) cdMin.textContent = doisDigitos(min);
+    if (cdSeg) cdSeg.textContent = doisDigitos(seg);
   }
+
   if (cdDias) {
     atualizarContagem();
-    setInterval(atualizarContagem, 1000);
+    timerContagem = setInterval(atualizarContagem, 1000);
   }
 
-  /* ---------- 2. Menu de navegação ---------- */
+  /* ---------------------------------------------------------
+     2. MENU DE NAVEGAÇÃO E SUBMENUS (Requisito 1b)
+     No desktop, os submenus abrem via CSS (:hover).
+     No telemóvel (<= 896px / 56rem), o botão hambúrguer abre
+     o painel e os submenus funcionam em modo acordeão.
+     --------------------------------------------------------- */
   const menuToggle = document.getElementById('menuToggle');
   const navs = document.querySelectorAll('.nav');
-  const MOBILE = 896; // corresponde a 56rem no CSS
+  const itensComSub = document.querySelectorAll('.tem-sub');
+  const MOBILE = 896; // Corresponde ao breakpoint @media (max-width: 56rem)
 
+  /** Fecha o menu mobile e todos os submenus abertos */
   function fecharMenu() {
     navs.forEach(function (n) { n.classList.remove('aberto'); });
+    itensComSub.forEach(function (item) { item.classList.remove('aberto'); });
     if (menuToggle) {
       menuToggle.classList.remove('aberto');
       menuToggle.setAttribute('aria-expanded', 'false');
     }
   }
 
-  // Botão hambúrguer: abre/fecha os dois menus (esquerdo e direito)
+  // Alterna abertura/fecho do menu hambúrguer em ecrãs pequenos
   if (menuToggle) {
     menuToggle.addEventListener('click', function () {
       const aberto = menuToggle.classList.toggle('aberto');
       navs.forEach(function (n) { n.classList.toggle('aberto', aberto); });
-      menuToggle.setAttribute('aria-expanded', aberto);
+      menuToggle.setAttribute('aria-expanded', String(aberto));
+      if (!aberto) {
+        itensComSub.forEach(function (item) { item.classList.remove('aberto'); });
+      }
     });
   }
 
-  // No telemóvel, clicar num item com submenu abre o submenu em vez de navegar
+  // No telemóvel, o primeiro toque num item pai abre/fecha o respetivo submenu
   document.querySelectorAll('.tem-sub > .nav__link').forEach(function (link) {
     link.addEventListener('click', function (e) {
       if (window.innerWidth <= MOBILE) {
         e.preventDefault();
-        link.parentElement.classList.toggle('aberto');
+        const itemAtual = link.parentElement;
+        // Fecha outros submenus para evitar que o menu ultrapasse a altura máxima
+        itensComSub.forEach(function (item) {
+          if (item !== itemAtual) item.classList.remove('aberto');
+        });
+        itemAtual.classList.toggle('aberto');
       }
     });
   });
 
+  // Fecha o menu ao clicar numa opção do submenu
   document.querySelectorAll('.submenu a').forEach(function (a) {
     a.addEventListener('click', fecharMenu);
   });
 
-  /* ---------- 3. Carrossel de fotos com intervalo de tempo ---------- */
+  // Fecha o menu se o utilizador clicar fora do cabeçalho
+  document.addEventListener('click', function (e) {
+    if (window.innerWidth <= MOBILE && !e.target.closest('.header')) {
+      fecharMenu();
+    }
+  });
+
+  // Limpa classes mobile se o ecrã for redimensionado para desktop
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > MOBILE) {
+      fecharMenu();
+    }
+  });
+
+  /* ---------------------------------------------------------
+     3. SLIDER / CARROSSEL DE IMAGENS (Requisito 1a)
+     Alterna automaticamente entre 3 fotografias a cada 4s,
+     com botões anterior/seguinte, indicadores (dots) e pausa
+     quando o cursor está sobre a secção ou o separador oculto.
+     --------------------------------------------------------- */
   const slides = document.querySelectorAll('.slide');
   const dotsContainer = document.getElementById('dots');
-  const INTERVALO = 4000; // muda de imagem a cada 4 segundos
+  const INTERVALO = 4000; // Intervalo de mudança automática: 4 segundos
   let atual = 0;
-  let temporizador;
+  let temporizador = null;
 
-  if (slides.length > 0) {
-    // cria um indicador ("dot") por imagem
+  if (slides.length > 0 && dotsContainer) {
+    // Gera dinamicamente um indicador (dot) por cada slide existente
     slides.forEach(function (_, i) {
       const dot = document.createElement('button');
+      dot.type = 'button';
       dot.className = 'dot' + (i === 0 ? ' ativo' : '');
       dot.setAttribute('aria-label', 'Ir para a imagem ' + (i + 1));
-      dot.addEventListener('click', function () { mostrarSlide(i); reiniciar(); });
+      dot.addEventListener('click', function () {
+        mostrarSlide(i);
+        reiniciar();
+      });
       dotsContainer.appendChild(dot);
     });
+
     const dots = dotsContainer.querySelectorAll('.dot');
 
+    /** Ativa o slide de índice n (com navegação circular) */
     function mostrarSlide(n) {
       slides[atual].classList.remove('ativo');
       dots[atual].classList.remove('ativo');
-      atual = (n + slides.length) % slides.length; // volta ao início depois da última
+      atual = (n + slides.length) % slides.length;
       slides[atual].classList.add('ativo');
       dots[atual].classList.add('ativo');
     }
+
     function seguinte() { mostrarSlide(atual + 1); }
-    function reiniciar() {
+    function anterior() { mostrarSlide(atual - 1); }
+
+    function parar() {
       clearInterval(temporizador);
+      temporizador = null;
+    }
+
+    function reiniciar() {
+      parar();
       temporizador = setInterval(seguinte, INTERVALO);
     }
 
-    document.getElementById('next').addEventListener('click', function () { seguinte(); reiniciar(); });
-    document.getElementById('prev').addEventListener('click', function () { mostrarSlide(atual - 1); reiniciar(); });
+    const btnNext = document.getElementById('next');
+    const btnPrev = document.getElementById('prev');
+    if (btnNext) btnNext.addEventListener('click', function () { seguinte(); reiniciar(); });
+    if (btnPrev) btnPrev.addEventListener('click', function () { anterior(); reiniciar(); });
 
-    // pausa enquanto o rato está por cima
-    const slider = document.querySelector('.slider__controlos'); // pausa enquanto o rato está nos controlos
-    slider.addEventListener('mouseenter', function () { clearInterval(temporizador); });
-    slider.addEventListener('mouseleave', reiniciar);
+    // Pausa o slider enquanto o rato está sobre a área principal ou nos controlos
+    const zonaHoverSlider = document.querySelector('.intro') || document.querySelector('.slider__controlos');
+    if (zonaHoverSlider) {
+      zonaHoverSlider.addEventListener('mouseenter', parar);
+      zonaHoverSlider.addEventListener('mouseleave', reiniciar);
+    }
+
+    // Pausa quando o separador do browser não está visível
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        parar();
+      } else {
+        reiniciar();
+      }
+    });
 
     reiniciar();
   }
 
-  /* ---------- 4. Cartaz: separadores por palco ---------- */
+  /* ---------------------------------------------------------
+     4. CARTAZ: SEPARADORES (TABS) POR PALCO
+     Permite alternar entre o alinhamento do Palco Viseu e do
+     Palco Dão, incluindo navegação direta a partir do submenu.
+     --------------------------------------------------------- */
   const tabs = document.querySelectorAll('.tab');
   const palcos = document.querySelectorAll('.cartaz__dia');
 
+  /** Mostra o cartaz correspondente ao palco selecionado ("viseu" ou "dao") */
   function mostrarPalco(palco) {
-    tabs.forEach(function (t) { t.classList.toggle('ativo', t.dataset.palco === palco); });
-    palcos.forEach(function (p) { p.classList.toggle('ativo', p.dataset.palco === palco); });
+    tabs.forEach(function (t) {
+      const ativo = t.dataset.palco === palco;
+      t.classList.toggle('ativo', ativo);
+      t.setAttribute('aria-selected', String(ativo));
+    });
+    palcos.forEach(function (p) {
+      p.classList.toggle('ativo', p.dataset.palco === palco);
+    });
   }
+
   tabs.forEach(function (tab) {
-    tab.addEventListener('click', function () { mostrarPalco(tab.dataset.palco); });
-  });
-  // os itens do submenu "Agenda" abrem logo o palco certo
-  document.querySelectorAll('.submenu a[data-palco]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      if (tabs.length) mostrarPalco(a.dataset.palco);
+    tab.addEventListener('click', function () {
+      mostrarPalco(tab.dataset.palco);
     });
   });
 
-  /* ---------- 5. Mapa interativo ---------- */
+  // Liga os itens do submenu "Agenda" ao separador do palco respetivo
+  document.querySelectorAll('.submenu a[data-palco]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      const palcoEscolhido = a.dataset.palco;
+      if (tabs.length) {
+        mostrarPalco(palcoEscolhido);
+      } else {
+        // Se o clique ocorrer noutra página, guarda a escolha para aplicar ao carregar index.html
+        sessionStorage.setItem('palcoSelecionado', palcoEscolhido);
+      }
+    });
+  });
+
+  // Ao abrir a página inicial, verifica se foi selecionado um palco no submenu de outra página
+  const palcoGuardado = sessionStorage.getItem('palcoSelecionado');
+  if (palcoGuardado && tabs.length) {
+    mostrarPalco(palcoGuardado);
+    sessionStorage.removeItem('palcoSelecionado');
+  }
+
+  /* ---------------------------------------------------------
+     5. MAPA INTERATIVO DO RECINTO (SVG)
+     Apresenta um balão informativo (tooltip) que acompanha o
+     cursor ao passar pelas zonas clicáveis do recinto.
+     --------------------------------------------------------- */
   const mapa = document.querySelector('.mapa__container');
   const tooltip = document.getElementById('mapaTooltip');
+  const feedbackMapa = document.getElementById('mapaFeedback');
 
   if (mapa && tooltip) {
     const TEXTOS = {
@@ -161,13 +291,13 @@ document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.zona').forEach(function (zona) {
       const nome = zona.dataset.nome;
 
-      // mostra o balão com o nome da zona
+      // Mostra o tooltip ao entrar com o rato na zona
       zona.addEventListener('mouseenter', function () {
         tooltip.innerHTML = '<strong>' + nome + '</strong> · ' + TEXTOS[nome];
         tooltip.classList.add('visivel');
       });
 
-      // o balão segue o rato
+      // Atualiza a posição relativa do tooltip conforme o movimento do rato
       zona.addEventListener('mousemove', function (e) {
         const caixa = mapa.getBoundingClientRect();
         tooltip.style.left = (e.clientX - caixa.left) + 'px';
@@ -178,10 +308,26 @@ document.addEventListener('DOMContentLoaded', function () {
         tooltip.classList.remove('visivel');
       });
 
-      // Restauração e Loja: registam o clique mas ainda não fazem nada
+      // Suporte para navegação por teclado (acessibilidade)
+      zona.addEventListener('focus', function () {
+        const caixaMapa = mapa.getBoundingClientRect();
+        const caixaZona = zona.getBoundingClientRect();
+        tooltip.innerHTML = '<strong>' + nome + '</strong> · ' + TEXTOS[nome];
+        tooltip.style.left = (caixaZona.left - caixaMapa.left + caixaZona.width / 2) + 'px';
+        tooltip.style.top = (caixaZona.top - caixaMapa.top) + 'px';
+        tooltip.classList.add('visivel');
+      });
+
+      zona.addEventListener('blur', function () {
+        tooltip.classList.remove('visivel');
+      });
+
+      // Para zonas informativas sem hiperligação (Restauração e Loja Oficial)
       if (!zona.matches('a')) {
         zona.addEventListener('click', function () {
-          console.log('Zona clicada: ' + nome + ' (funcionalidade em desenvolvimento)');
+          if (feedbackMapa) {
+            feedbackMapa.textContent = nome + ': ' + TEXTOS[nome] + '.';
+          }
         });
       }
     });

@@ -80,13 +80,13 @@
       <!-- Carrossel em ecrã inteiro -->
       <div class="slider" aria-label="Fotografias do festival">
         <figure class="slide ativo">
-          <img src="img/festival1.jpg" alt="Público com as mãos no ar a fazer o sinal do rock em frente ao palco">
+          <img src="img/festival1.jpg" alt="Público com as mãos no ar a fazer o sinal do rock em frente ao palco" loading="eager">
         </figure>
         <figure class="slide">
-          <img src="img/festival2.jpg" alt="Vocalista no palco iluminado por luzes azuis, com o público a filmar">
+          <img src="img/festival2.jpg" alt="Vocalista no palco iluminado por luzes azuis, com o público a filmar" loading="lazy">
         </figure>
         <figure class="slide">
-          <img src="img/slide3.svg" alt="Palco iluminado e público">
+          <img src="img/festival3.jpg" alt="Guitarrista em atuação no palco principal sob luzes quentes" loading="lazy">
         </figure>
       </div>
 
@@ -194,6 +194,7 @@
           <!-- Balão que aparece ao passar o rato numa zona -->
           <div class="mapa__tooltip" id="mapaTooltip" role="status"></div>
         </div>
+        <p class="mapa__feedback" id="mapaFeedback" aria-live="polite"></p>
 
         <ul class="mapa__legenda">
           <li><span class="cor cor--clicavel"></span>Palcos — clica para comprar bilhete</li>
