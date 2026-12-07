@@ -5,7 +5,7 @@
    1b. Contagem decrescente dinâmica para o início do festival
    2. Menu de navegação responsivo com submenus (PC e telemóvel - Req. 1b)
    3. Slider/Carrossel automático com controlos e pausa no hover (Req. 1a)
-   4. Separadores (tabs) interativos da agenda por palco e fallback de fotos
+   4. Silhueta no lugar das fotos de artistas que ainda faltam
    5. Mapa interativo do recinto em SVG com tooltip dinâmico
    ========================================================= */
 
@@ -229,53 +229,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   /* ---------------------------------------------------------
-     4. CARTAZ: SEPARADORES (TABS) POR PALCO
-     Permite alternar entre o alinhamento do Palco Viseu e do
-     Palco Dão, incluindo navegação direta a partir do submenu.
-     --------------------------------------------------------- */
-  const tabs = document.querySelectorAll('.tab');
-  const palcos = document.querySelectorAll('.cartaz__dia');
-
-  /** Mostra o cartaz correspondente ao palco selecionado ("viseu" ou "dao") */
-  function mostrarPalco(palco) {
-    tabs.forEach(function (t) {
-      const ativo = t.dataset.palco === palco;
-      t.classList.toggle('ativo', ativo);
-      t.setAttribute('aria-selected', String(ativo));
-    });
-    palcos.forEach(function (p) {
-      p.classList.toggle('ativo', p.dataset.palco === palco);
-    });
-  }
-
-  tabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      mostrarPalco(tab.dataset.palco);
-    });
-  });
-
-  // Liga os itens do submenu "Agenda" ao separador do palco respetivo
-  document.querySelectorAll('.submenu a[data-palco]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      const palcoEscolhido = a.dataset.palco;
-      if (tabs.length) {
-        mostrarPalco(palcoEscolhido);
-      } else {
-        // Se o clique ocorrer noutra página, guarda a escolha para aplicar ao carregar index.html
-        sessionStorage.setItem('palcoSelecionado', palcoEscolhido);
-      }
-    });
-  });
-
-  // Ao abrir a página inicial, verifica se foi selecionado um palco no submenu de outra página
-  const palcoGuardado = sessionStorage.getItem('palcoSelecionado');
-  if (palcoGuardado && tabs.length) {
-    mostrarPalco(palcoGuardado);
-    sessionStorage.removeItem('palcoSelecionado');
-  }
-
-  /* ---------------------------------------------------------
-     4b. FALLBACK DAS FOTOGRAFIAS DOS ARTISTAS
+     4. FALLBACK DAS FOTOGRAFIAS DOS ARTISTAS
      Se a foto de um artista ainda não estiver na pasta img/artistas,
      mostra uma silhueta padrão no lugar da imagem partida.
      --------------------------------------------------------- */
@@ -303,7 +257,6 @@ document.addEventListener('DOMContentLoaded', function () {
   if (mapa && tooltip) {
     const TEXTOS = {
       'Palco Viseu': 'Clica para comprar bilhete',
-      'Palco Dão': 'Clica para comprar bilhete',
       'Restauração': 'Ementas disponíveis em breve',
       'Loja Oficial': 'Loja online disponível em breve'
     };

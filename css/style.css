@@ -273,25 +273,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 
 /* ---------- 6. Secção 2 — Cartaz (cartões com foto) ---------- */
 .cartaz { background: var(--azul); text-align: center; }
+.cartaz .titulo { margin-bottom: 2.5rem; }
 
-.tabs { display: flex; justify-content: center; gap: 2rem; margin-bottom: 3rem; }
-.tab {
-  padding: 0.3em 0;
-  background: none;
-  border: none;
-  border-bottom: 2px solid transparent;
-  color: var(--cinza);
-  font-family: var(--fonte-titulo);
-  font-weight: 700;
-  font-size: 1.6rem;
-  cursor: pointer;
-  transition: color 0.2s, border-color 0.2s;
-}
-.tab:hover { color: var(--texto); }
-.tab.ativo { color: var(--texto); border-bottom-color: var(--laranja); }
-
-.cartaz__dia { display: none; }
-.cartaz__dia.ativo {
+.cartaz__grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);   /* 2 cartões por linha */
   gap: 1.25rem;
@@ -553,7 +537,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   .slider__controlos { right: 50%; transform: translateX(50%); }
 
   .cartaz, .mapa, .parceiros { padding: 4.5rem 0; }
-  .cartaz__dia.ativo { grid-template-columns: 1fr; gap: 0.75rem; }   /* 1 cartão por linha */
+  .cartaz__grid { grid-template-columns: 1fr; gap: 0.75rem; }   /* 1 cartão por linha */
   .artista h3 { font-size: 2rem; }
   .mapa__tag text { font-size: 22px; }
   .footer__grid { grid-template-columns: 1fr; }
