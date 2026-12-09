@@ -94,8 +94,47 @@
         <!-- O componente React é montado aqui -->
         <div class="contactos__form" id="formulario-react"></div>
       </div>
+      <!-- ===== Mapa Google Maps ===== -->
+      <div class="wrapper contactos__mapa">
+        <h2>Como chegar</h2>
+        <div class="mapa-embed">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12106.3127029215!2d-7.907587999999996!3d40.66122799999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd23370121313ff7%3A0xfb8b9b36fe071169!2sESTGV%20-%20Escola%20Superior%20de%20Tecnologia%20e%20Gest%C3%A3o%20de%20Viseu!5e0!3m2!1spt-PT!2sus!4v1796655596572!5m2!1spt-PT!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+            title="Mapa de localização em Viseu"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
     </section>
   </main>
+
+  <!-- ===== SECÇÃO NEWSLETTER ===== -->
+    <section class="newsletter" aria-labelledby="newsletterTitulo">
+      <div class="wrapper newsletter__inner">
+        <h2 id="newsletterTitulo">Queres estar a par de todas as novidades do Rock in Viseu?</h2>
+        <p class="newsletter__sub">Subscreve a nossa newsletter e recebe em primeira mão o cartaz, datas e novidades.</p>
+
+        <form class="newsletter__form" id="formNewsletter" novalidate>
+          <div class="newsletter__campos">
+            <div class="newsletter__campo" id="grupoNlNome">
+              <label for="nlNome">Nome *</label>
+              <input id="nlNome" name="nlNome" type="text" placeholder="O teu nome" required>
+              <p class="newsletter__erro" id="erroNlNome" aria-live="polite"></p>
+            </div>
+            <div class="newsletter__campo" id="grupoNlEmail">
+              <label for="nlEmail">E-mail *</label>
+              <input id="nlEmail" name="nlEmail" type="email" placeholder="nome@dominio.pt" required>
+              <p class="newsletter__erro" id="erroNlEmail" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <p class="newsletter__msg" id="newsletterMsg" aria-live="polite"></p>
+          <button type="submit" class="btn">Subscrever</button>     
+        </form>
+      </div>
+    </section>
 
   <!-- ===== RODAPÉ ===== -->
   <footer class="footer">

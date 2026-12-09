@@ -483,6 +483,82 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   font-weight: 700;
   border-radius: 0.25rem;
 }
+/* FAQ — Perguntas Mais Frequentes (bilhetes) */
+.faq {
+  padding: 4.5rem 0 6rem;
+  border-top: 1px solid var(--linha);
+}
+.faq__inner {
+  max-width: 64rem;
+}
+.faq__titulo {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+.faq__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.faq__item {
+  background: var(--noite);
+  border: 1px solid var(--linha);
+  border-radius: 0.45rem;
+  overflow: hidden;
+  transition: background 0.25s, border-color 0.25s, color 0.25s;
+}
+.faq__item:hover {
+  border-color: rgba(243, 238, 230, 0.35);
+}
+.faq__item.ativo {
+  background: var(--texto);
+  border-color: var(--texto);
+  color: var(--noite);
+}
+.faq__pergunta {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.35rem 1.75rem;
+  background: none;
+  border: none;
+  color: inherit;
+  font-family: var(--fonte-texto);
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+}
+.faq__icone {
+  flex-shrink: 0;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--texto);
+  transition: color 0.2s;
+}
+.faq__item.ativo .faq__icone {
+  color: var(--laranja);
+}
+.faq__resposta {
+  display: none;
+  padding: 0 1.75rem 1.5rem;
+  color: #3a4254;
+  font-size: 0.95rem;
+}
+.faq__item.ativo .faq__resposta {
+  display: block;
+}
+.faq__resposta a {
+  color: var(--laranja);
+  font-weight: 600;
+  text-decoration: underline;
+}
+.faq__resposta a:hover {
+  color: var(--noite);
+}
 
 /* Notícias */
 .noticias__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2.5rem 3rem; }
@@ -529,12 +605,131 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .mensagem { padding: 1em; margin-bottom: 0.8rem; background: var(--azul); border-left: 3px solid var(--laranja); border-radius: 0.25rem; }
 .mensagem small { color: var(--cinza); }
 
+/* Mapa na página de contactos */
+.contactos__mapa {
+  margin-top: 3.5rem;
+}
+.contactos__mapa h2 {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+.mapa-embed {
+  width: 100%;
+  height: 25rem;
+  border: 1px solid var(--linha);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+.mapa-embed iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* Newsletter (página de contactos) */
+.newsletter {
+  position: relative;
+  padding: 5rem 0;
+  text-align: center;
+  background:
+    linear-gradient(rgba(7, 11, 20, 0.82), rgba(7, 11, 20, 0.92)),
+    url('../img/festival1.jpg') center / cover no-repeat;
+  border-top: 1px solid var(--linha);
+}
+.newsletter__inner {
+  max-width: 54rem;
+}
+.newsletter h2 {
+  font-family: var(--fonte-titulo);
+  font-weight: 900;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.newsletter__sub {
+  color: #d6dbe6;
+  margin: 0.75rem auto 2rem;
+  max-width: 38rem;
+}
+.newsletter__form {
+  text-align: left;
+}
+.newsletter__campos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 4%;
+  margin-bottom: 1.25rem;
+}
+.newsletter__campo {
+  flex: 1 1 48%;
+}
+.newsletter__campo label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+.newsletter__campo input {
+  width: 100%;
+  padding: 0.8em 1em;
+  background: var(--texto);
+  color: var(--noite);
+  border: 2px solid transparent;
+  border-radius: 0.35rem;
+  font: inherit;
+  transition: border-color 0.2s;
+}
+.newsletter__campo input:focus {
+  outline: none;
+  border-color: var(--laranja);
+}
+.newsletter__checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin-bottom: 1rem;
+}
+.newsletter__check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: #d6dbe6;
+  cursor: pointer;
+}
+.newsletter__check input {
+  margin-top: 0.25rem;
+  accent-color: var(--laranja);
+  cursor: pointer;
+}
+.newsletter__nota {
+  font-size: 0.8rem;
+  color: var(--cinza);
+  margin-bottom: 1rem;
+}
+.newsletter__msg {
+  min-height: 1.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+.newsletter__msg--erro { color: #ff8a8a; }
+.newsletter__msg--sucesso { color: #7ee2a8; }
+.newsletter__form .btn {
+  display: block;
+  margin: 0 auto;
+  min-width: 12rem;
+}
 
 /* ---------- 11. Telemóvel (ecrãs até 56rem ≈ 900px) ---------- */
 @media (max-width: 56rem) {
   .header__inner { grid-template-columns: 1fr auto; }
   .logo { grid-column: 1; grid-row: 1; font-size: 1.9rem; }
   .menu-toggle { display: flex; grid-column: 2; grid-row: 1; }
+  .mapa-embed { height: 18rem; }
 
   /* os dois menus ficam um debaixo do outro e abrem com o botão */
   .nav { grid-column: 1 / -1; max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
@@ -557,6 +752,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   .artista h3 { font-size: 1.5rem; }
   .mapa__tag text { font-size: 22px; }
   .footer__grid { grid-template-columns: 1fr; }
+  .faq { padding: 3.5rem 0 4.5rem; }
+  .faq__pergunta { padding: 1.1rem 1.25rem; font-size: 0.92rem; }
+  .faq__resposta { padding: 0 1.25rem 1.25rem; }
 }
 
 /* quem prefere menos movimento não vê animações */

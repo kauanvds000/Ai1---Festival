@@ -361,3 +361,150 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 });
+
+/* ---------------------------------------------------------
+     6. SUBSCRIÇÃO DE NEWSLETTER (página de contactos)
+     Valida nome (sem números, mínimo 3 letras) e formato de
+     email antes de permitir a subscrição.
+     --------------------------------------------------------- */
+  const formNewsletter = document.getElementById('formNewsletter');
+
+  if (formNewsletter) {
+    const nlNome = document.getElementById('nlNome');
+    const nlEmail = document.getElementById('nlEmail');
+
+    const grupoNlNome = document.getElementById('grupoNlNome');
+    const grupoNlEmail = document.getElementById('grupoNlEmail');
+    const erroNlNome = document.getElementById('erroNlNome');
+    const erroNlEmail = document.getElementById('erroNlEmail');
+    const nlMsg = document.getElementById('newsletterMsg');
+
+    const CHAVE_NL = 'rockinviseu_newsletter';
+
+    /** Define ou limpa a mensagem de erro de um campo */
+    function definirErro(grupo, elementoErro, mensagem) {
+      if (grupo) grupo.classList.toggle('erro', Boolean(mensagem));
+      if (elementoErro) elementoErro.textContent = mensagem || '';
+    }
+
+    /** Valida o campo Nome (obrigatório, sem números, apenas letras e mínimo 3 caracteres) */
+    function validarNome() {
+      const valor = nlNome.value.trim();
+
+      if (!valor) {
+        definirErro(grupoNlNome, erroNlNome, 'O nome é obrigatório.');
+        return false;
+      }
+      if (/\d/.test(valor)) {
+        definirErro(grupoNlNome, erroNlNome, 'O nome não pode conter números.');
+        return false;
+      }
+      if (!/^[A-Za-zÀ-ÿ\s'-]{3,}$/.test(valor)) {
+        definirErro(grupoNlNome, erroNlNome, 'O nome deve ter pelo menos 3 letras e sem símbolos inválidos.');
+        return false;
+      }
+
+      definirErro(grupoNlNome, erroNlNome, '');
+      return true;
+    }
+
+    /** Valida o campo E-mail (obrigatório, sem espaços e com formato válido) */
+    function validarEmail() {
+      const valor = nlEmail.value.trim();
+
+      if (!valor) {
+        definirErro(grupoNlEmail, erroNlEmail, 'O e-mail é obrigatório.');
+        return false;
+      }
+      if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(valor)) {
+        definirErro(grupoNlEmail, erroNlEmail, 'Formato de e-mail inválido (ex: nome@dominio.pt).');
+        return false;
+      }
+
+      definirErro(grupoNlEmail, erroNlEmail, '');
+      return true;
+    }
+
+    // Validação em tempo real enquanto o utilizador escreve
+    nlNome.addEventListener('input', function () {
+      nlMsg.textContent = '';
+      if (/\d/.test(nlNome.value)) {
+        definirErro(grupoNlNome, erroNlNome, 'O nome não pode conter números.');
+      } else if (grupoNlNome.classList.contains('erro')) {
+        validarNome();
+      }
+    });
+
+    nlEmail.addEventListener('input', function () {
+      nlMsg.textContent = '';
+      if (grupoNlEmail.classList.contains('erro')) {
+        validarEmail();
+      }
+    });
+
+    // Só permite subscrever se nome e e-mail forem válidos
+    formNewsletter.addEventListener('submit', function (e) {
+      e.preventDefault();
+      nlMsg.textContent = '';
+
+      const nomeValido = validarNome();
+      const emailValido = validarEmail();
+
+      if (!nomeValido) { nlNome.focus(); return; }
+      if (!emailValido) { nlEmail.focus(); return; }
+
+      const nome = nlNome.value.trim();
+      const email = nlEmail.value.trim().toLowerCase();
+
+      const lista = JSON.parse(localStorage.getItem(CHAVE_NL) || '[]');
+      const jaExiste = lista.some(function (item) { return item.email === email; });
+
+      if (jaExiste) {
+        definirErro(grupoNlEmail, erroNlEmail, 'Este e-mail já está subscrito na nossa newsletter.');
+        nlEmail.focus();
+        return;
+      }
+
+      lista.push({ nome: nome, email: email, data: new Date().toLocaleString('pt-PT') });
+      localStorage.setItem(CHAVE_NL, JSON.stringify(lista));
+
+      formNewsletter.reset();
+      nlMsg.textContent = 'Obrigado, ' + nome + '! Subscrição confirmada com sucesso. 🤘';
+      nlMsg.className = 'newsletter__msg newsletter__msg--sucesso';
+    });
+  }
+
+  /* ---------------------------------------------------------
+     7. PERGUNTAS MAIS FREQUENTES — ACORDEÃO (página de bilhetes)
+     Alterna a abertura/fecho das respostas e mantém apenas uma
+     pergunta aberta de cada vez.
+     --------------------------------------------------------- */
+  const faqItens = document.querySelectorAll('.faq__item');
+
+  if (faqItens.length > 0) {
+    faqItens.forEach(function (item) {
+      const botao = item.querySelector('.faq__pergunta');
+      const icone = item.querySelector('.faq__icone');
+
+      if (!botao) return;
+
+      botao.addEventListener('click', function () {
+        const vaiAbrir = !item.classList.contains('ativo');
+
+        // Fecha todas as outras perguntas antes de abrir a atual
+        faqItens.forEach(function (outro) {
+          outro.classList.remove('ativo');
+          const outroBtn = outro.querySelector('.faq__pergunta');
+          const outroIcone = outro.querySelector('.faq__icone');
+          if (outroBtn) outroBtn.setAttribute('aria-expanded', 'false');
+          if (outroIcone) outroIcone.textContent = '+';
+        });
+
+        if (vaiAbrir) {
+          item.classList.add('ativo');
+          botao.setAttribute('aria-expanded', 'true');
+          if (icone) icone.textContent = '−';
+        }
+      });
+    });
+  }
