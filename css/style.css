@@ -273,33 +273,17 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 
 /* ---------- 6. Secção 2 — Cartaz (cartões com foto) ---------- */
 .cartaz { background: var(--azul); text-align: center; }
+.cartaz .titulo { margin-bottom: 2.5rem; }
 
-.tabs { display: flex; justify-content: center; gap: 2rem; margin-bottom: 3rem; }
-.tab {
-  padding: 0.3em 0;
-  background: none;
-  border: none;
-  border-bottom: 2px solid transparent;
-  color: var(--cinza);
-  font-family: var(--fonte-titulo);
-  font-weight: 700;
-  font-size: 1.6rem;
-  cursor: pointer;
-  transition: color 0.2s, border-color 0.2s;
-}
-.tab:hover { color: var(--texto); }
-.tab.ativo { color: var(--texto); border-bottom-color: var(--laranja); }
-
-.cartaz__dia { display: none; }
-.cartaz__dia.ativo {
+.cartaz__grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);   /* 4 cartões por linha */
+  grid-template-columns: repeat(2, 1fr);   /* 2 cartões por linha */
   gap: 1.25rem;
 }
 
 .artista {
   position: relative;
-  aspect-ratio: 3 / 4;          /* formato retrato */
+  aspect-ratio: 16 / 9;         /* formato horizontal, igual às fotos */
   overflow: hidden;
   border-radius: 0.6rem;
   background: var(--noite);
@@ -333,7 +317,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .artista h3 {
   font-family: var(--fonte-titulo);
   font-weight: 900;
-  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-size: clamp(2rem, 4vw, 3.2rem);
   line-height: 0.95;
   text-transform: uppercase;
 }
@@ -398,21 +382,69 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .cor--fixo { background: var(--noite); border: 1px solid var(--cinza); }
 
 
-/* ---------- 8. Secção 4 — Patrocinadores ---------- */
-.parceiros { background: var(--azul); }
-.parceiros__titulo { font-size: 1rem; font-weight: 600; color: var(--cinza); margin-bottom: 1.5rem; }
-.parceiros__lista {
+/* ---------- Estilos Compactos para Patrocinadores & Parceiros ---------- */
+.parceiros {
+  background: var(--azul);
+}
+
+.parceiros__container-compacto {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 1.5rem;
+}
+
+.parceiros__bloco {
+  background: rgba(7, 11, 20, 0.45);
+  border: 1px solid var(--linha);
+  border-radius: 0.6rem;
+  padding: 1.5rem;
+}
+
+.parceiros__bloco h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--cinza);
+  margin-bottom: 1rem;
+}
+
+.parceiros__logos {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem 3rem;
-  font-family: var(--fonte-titulo);
-  font-weight: 700;
-  font-size: 1.6rem;
-  color: #5f6d8a;
+  align-items: center;
+  gap: 1.25rem 2rem;
 }
-.parceiros__lista li { transition: color 0.2s; }
-.parceiros__lista li:hover { color: var(--texto); }
 
+.parceiros__logos a {
+  display: inline-block;
+  opacity: 0.7;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.parceiros__logos a:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+/* Tamanho controlado para as imagens dos logótipos */
+.parceiros__logos img {
+  height: 2.2rem;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1); /* Deixa os logótipos brancos para condizer com o tema */
+}
+
+/* Ajustes para ecrãs mais pequenos (telemóvel) */
+@media (max-width: 56rem) {
+  .parceiros__container-compacto {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .parceiros__logos img {
+    height: 1.8rem;
+  }
+}
 
 /* ---------- 9. Rodapé ---------- */
 .footer { padding: 4rem 0 1.5rem; border-top: 1px solid var(--linha); }
@@ -748,8 +780,8 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   .slider__controlos { right: 50%; transform: translateX(50%); }
 
   .cartaz, .mapa, .parceiros { padding: 4.5rem 0; }
-  .cartaz__dia.ativo { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
-  .artista h3 { font-size: 1.5rem; }
+  .cartaz__grid { grid-template-columns: 1fr; gap: 0.75rem; }   /* 1 cartão por linha */
+  .artista h3 { font-size: 2rem; }
   .mapa__tag text { font-size: 22px; }
   .footer__grid { grid-template-columns: 1fr; }
   .faq { padding: 3.5rem 0 4.5rem; }

@@ -31,7 +31,7 @@
           <li class="nav__item tem-sub">
             <a href="index.html#mapa" class="nav__link">Mapa</a>
             <ul class="submenu">
-              <li><a href="index.html#mapa">Palcos</a></li>
+              <li><a href="index.html#mapa">Palco Viseu</a></li>
               <li><a href="index.html#mapa">Restauração</a></li>
               <li><a href="index.html#mapa">Loja Oficial</a></li>
             </ul>
@@ -58,12 +58,8 @@
               <li><a href="contactos.html">Contactos</a></li>
             </ul>
           </li>
-          <li class="nav__item tem-sub">
+          <li class="nav__item">
             <a href="index.html#cartaz" class="nav__link">Agenda</a>
-            <ul class="submenu">
-              <li><a href="index.html#cartaz" data-palco="viseu">Palco Viseu</a></li>
-              <li><a href="index.html#cartaz" data-palco="dao">Palco Dão</a></li>
-            </ul>
           </li>
         </ul>
       </nav>
@@ -95,13 +91,13 @@
         <article class="intro__desc">
           <p class="etiqueta">Quinta-feira, 10 de dezembro de 2026</p>
           <h1>Rock in Viseu</h1>
-          <p>Um dia inteiro de rock no coração de Viseu. Do fim da tarde até de madrugada, dois palcos com alguns dos maiores nomes do rock internacional e português.</p>
+          <p>Um dia inteiro de rock no coração de Viseu. Do fim da tarde até de madrugada, um palco com quatro dos maiores nomes do rock internacional e português.</p>
           <a href="bilhetes.html" class="btn">Comprar bilhete</a>
         </article>
         <aside class="intro__numeros">
           <div class="numero"><strong>1</strong><span>dia</span></div>
-          <div class="numero"><strong>8</strong><span>artistas</span></div>
-          <div class="numero"><strong>2</strong><span>palcos</span></div>
+          <div class="numero"><strong>4</strong><span>artistas</span></div>
+          <div class="numero"><strong>1</strong><span>palco</span></div>
           <div class="numero"><strong>30 mil</strong><span>pessoas</span></div>
         </aside>
       </div>
@@ -119,13 +115,9 @@
       <div class="wrapper">
         <h2 class="titulo">Cabeças de cartaz</h2>
 
-        <div class="tabs" role="tablist">
-          <button class="tab ativo" data-palco="viseu" role="tab">Palco Viseu</button>
-          <button class="tab" data-palco="dao" role="tab">Palco Dão</button>
-        </div>
 
         <!-- Cartões dos artistas: foto a preto e branco, nome e hora por cima -->
-        <div class="cartaz__dia ativo" data-palco="viseu">
+        <div class="cartaz__grid">
           <article class="artista artista--principal">
             <img src="img/artistas/foo-fighters.jpg" alt="Foo Fighters">
             <div class="artista__info">
@@ -155,37 +147,6 @@
             </div>
           </article>
         </div>
-
-        <div class="cartaz__dia" data-palco="dao">
-          <article class="artista artista--principal">
-            <img src="img/artistas/moonspell.jpg" alt="Moonspell">
-            <div class="artista__info">
-              <h3>Moonspell</h3>
-              <p>23h00</p>
-            </div>
-          </article>
-          <article class="artista">
-            <img src="img/artistas/the-hives.jpg" alt="The Hives">
-            <div class="artista__info">
-              <h3>The Hives</h3>
-              <p>21h30</p>
-            </div>
-          </article>
-          <article class="artista">
-            <img src="img/artistas/capitao-fausto.jpg" alt="Capitão Fausto">
-            <div class="artista__info">
-              <h3>Capitão Fausto</h3>
-              <p>20h00</p>
-            </div>
-          </article>
-          <article class="artista">
-            <img src="img/artistas/linda-martini.jpg" alt="Linda Martini">
-            <div class="artista__info">
-              <h3>Linda Martini</h3>
-              <p>18h30</p>
-            </div>
-          </article>
-        </div>
       </div>
     </section>
 
@@ -202,12 +163,9 @@
             <!-- Ilustração do recinto -->
             <image href="img/mapa.jpg" x="0" y="0" width="1312" height="816"/>
 
-            <!-- ZONAS CLICÁVEIS: palcos → página de bilhetes -->
+            <!-- ZONA CLICÁVEL: palco → página de bilhetes -->
             <a href="bilhetes.html" class="zona zona--palco" data-nome="Palco Viseu" aria-label="Palco Viseu — comprar bilhete">
               <rect x="498" y="46" width="316" height="192" rx="14"/>
-            </a>
-            <a href="bilhetes.html" class="zona zona--palco" data-nome="Palco Dão" aria-label="Palco Dão — comprar bilhete">
-              <rect x="994" y="86" width="212" height="120" rx="12"/>
             </a>
 
             <!-- ZONAS CLICÁVEIS (ainda sem ação): restauração e loja -->
@@ -220,7 +178,6 @@
 
             <!-- Etiquetas com o nome de cada zona -->
               <g class="mapa__tag mapa__tag--clicavel" transform="translate(656 262)"><rect x="-69.0" y="-15" width="138" height="30" rx="15"/><text y="5">PALCO VISEU</text></g>
-              <g class="mapa__tag mapa__tag--clicavel" transform="translate(1100 226)"><rect x="-59.0" y="-15" width="118" height="30" rx="15"/><text y="5">PALCO DÃO</text></g>
               <g class="mapa__tag mapa__tag--clicavel" transform="translate(252 412)"><rect x="-69.0" y="-15" width="138" height="30" rx="15"/><text y="5">RESTAURAÇÃO</text></g>
               <g class="mapa__tag mapa__tag--clicavel" transform="translate(1078 570)"><rect x="-74.0" y="-15" width="148" height="30" rx="15"/><text y="5">LOJA OFICIAL</text></g>
               <g class="mapa__tag" transform="translate(238 58)"><rect x="-59.0" y="-15" width="118" height="30" rx="15"/><text y="5">DIVERSÕES</text></g>
@@ -237,27 +194,57 @@
         <p class="mapa__feedback" id="mapaFeedback" aria-live="polite"></p>
 
         <ul class="mapa__legenda">
-          <li><span class="cor cor--clicavel"></span>Palcos — clica para comprar bilhete</li>
+          <li><span class="cor cor--clicavel"></span>Palco Viseu — clica para comprar bilhete</li>
           <li><span class="cor cor--clicavel"></span>Restauração e Loja Oficial — em breve</li>
           <li><span class="cor cor--fixo"></span>Outras zonas</li>
         </ul>
       </div>
     </section>
 
-    <!-- ===== SECÇÃO 4: Patrocinadores ===== -->
-    <section class="parceiros">
+   <!-- ===== SECÇÃO 4: Patrocinadores e Parceiros ===== -->
+    <section class="parceiros" id="parceiros">
       <div class="wrapper">
-        <h2 class="parceiros__titulo">Patrocinadores</h2>
-        <ul class="parceiros__lista">
-          <li>Município de Viseu</li>
-          <li>Viseu Street Food</li>
-          <li>Visit Viseu</li>
-          <li>Rádio Rock FM</li>
-          <li>Vinhos do Dão</li>
-          <li>Cerveja Viriato</li>
-          <li>Turismo Centro</li>
-          <li>IPV</li>
-        </ul>
+        <h2 class="titulo">Patrocinadores &amp; Parceiros</h2>
+
+        <div class="parceiros__container-compacto">
+          <!-- Patrocinadores Oficiais -->
+          <div class="parceiros__bloco">
+            <h3>Patrocinadores Oficiais</h3>
+            <div class="parceiros__logos">
+              <a href="https://www.cm-viseu.pt/pt/" target="_blank" rel="noopener" aria-label="Município de Viseu">
+                <img src="img/patrocinadores/viseu.png" alt="Município de Viseu">
+              </a>
+              <a href="https://www.viseustreetfood.pt" target="_blank" rel="noopener" aria-label="Viseu Street Food">
+                <img src="img/patrocinadores/streetfood.svg" alt="Viseu Street Food">
+              </a>
+              <a href="https://www.visitviseu.pt" target="_blank" rel="noopener" aria-label="Visit Viseu">
+                <img src="img/patrocinadores/visitviseu.svg" alt="Visit Viseu">
+              </a>
+              <a href="https://www.radiorockfm.pt" target="_blank" rel="noopener" aria-label="Rádio Rock FM">
+                <img src="img/patrocinadores/rockfm.svg" alt="Rádio Rock FM">
+              </a>
+              <a href="https://www.vinhosdodao.pt" target="_blank" rel="noopener" aria-label="Vinhos do Dão">
+                <img src="img/patrocinadores/vinhosdao.svg" alt="Vinhos do Dão">
+              </a>
+              <a href="https://www.cervejaviriato.pt" target="_blank" rel="noopener" aria-label="Cerveja Viriato">
+                <img src="img/patrocinadores/viriato.svg" alt="Cerveja Viriato">
+              </a>
+            </div>
+          </div>
+
+          <!-- Parceiros Institucionais -->
+          <div class="parceiros__bloco parceiros__bloco--inst">
+            <h3>Parceiros Institucionais</h3>
+            <div class="parceiros__logos">
+              <a href="https://www.turismocentro.pt" target="_blank" rel="noopener" aria-label="Turismo Centro">
+                <img src="img/patrocinadores/turismocentro.svg" alt="Turismo Centro">
+              </a>
+              <a href="https://www.ipv.pt" target="_blank" rel="noopener" aria-label="IPV">
+                <img src="img/patrocinadores/ipv.svg" alt="IPV">
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -299,8 +286,8 @@
         <h4>Apoio</h4>
         <ul>
           <li><a href="contactos.html">Contactos</a></li>
-          <li><a href="#">Regulamento</a></li>
-          <li><a href="#">Política de Privacidade</a></li>
+          <li><a href="regulamento.html">Regulamento</a></li>
+          <li><a href="politicas.html">Política de Privacidade</a></li>
           <li><a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a></li>
         </ul>
       </nav>
