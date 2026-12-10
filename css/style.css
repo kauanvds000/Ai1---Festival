@@ -335,26 +335,54 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .mapa__container { position: relative; }
 .mapa__svg { width: 100%; height: auto; display: block; border-radius: 0.5rem; }
 
-/* etiquetas com o nome das zonas */
-.mapa__tag { pointer-events: none; }
-.mapa__tag rect { fill: rgba(7, 11, 20, 0.85); }
-.mapa__tag text { font-family: var(--fonte-texto); font-weight: 700; font-size: 15px; fill: var(--texto); text-anchor: middle; }
-.mapa__tag--clicavel rect { fill: var(--laranja); }
-.mapa__tag--clicavel text { fill: var(--noite); }
-
-/* zonas clicáveis: contorno tracejado por cima da imagem */
-.zona { cursor: pointer; outline: none; }
-.zona rect {
-  fill: rgba(255, 106, 26, 0);
-  stroke: var(--laranja);
-  stroke-width: 3;
-  stroke-dasharray: 10 8;
-  transition: fill 0.2s;
+/* ---------- Etiquetas com o nome das zonas ---------- */
+/* São <span> em HTML posicionados por cima da imagem do mapa.
+   O .mapa__container já tem position: relative, por isso o
+   left/top de cada etiqueta conta a partir do canto do mapa. */
+.mapa__tag {
+  position: absolute;                 /* sai do fluxo normal e fica por cima da imagem */
+  transform: translate(-50%, -50%);   /* puxa a etiqueta metade para a esquerda e metade
+                                         para cima, para o ponto left/top ficar no CENTRO
+                                         dela, e não no canto */
+  padding: 0.3em 0.9em;               /* espaço entre o texto e a borda da etiqueta */
+  background: rgba(7, 11, 20, 0.85);  /* fundo quase preto, 85% opaco */
+  color: var(--texto);                /* texto branco quente */
+  font-size: 0.85rem;                 /* tamanho da letra */
+  font-weight: 700;                   /* negrito */
+  white-space: nowrap;                /* não deixa o texto partir em duas linhas */
+  border-radius: 1rem;                /* cantos bem redondos (forma de "pílula") */
+  pointer-events: none;               /* o rato "atravessa" a etiqueta, para não
+                                         bloquear o hover da zona que está por baixo */
 }
-.zona:hover rect,
-.zona:focus-visible rect {
-  fill: rgba(255, 106, 26, 0.25);
-  stroke-dasharray: none;
+
+/* Etiqueta das zonas clicáveis: laranja com texto escuro */
+.mapa__tag--clicavel { background: var(--laranja); color: var(--noite); }
+
+
+/* ---------- Zonas clicáveis do mapa ---------- */
+.zona {
+  cursor: pointer;   /* o cursor vira "mãozinha" ao passar por cima */
+  outline: none;     /* tira o contorno azul que o browser põe por defeito
+                        (o nosso efeito de foco está mais abaixo) */
+}
+
+/* O polígono de cada zona: invisível por dentro, contorno tracejado */
+.zona polygon {
+  fill: rgba(255, 106, 26, 0);   /* FILL = cor de dentro. Laranja com transparência 0:
+                                    invisível, mas o rato continua a "acertar" na zona.
+                                    (com fill: none o rato só reagia em cima da linha) */
+  stroke: var(--laranja);        /* STROKE = cor da linha de contorno */
+  stroke-width: 3;               /* grossura do contorno: 3 píxeis */
+  stroke-dasharray: 10 8;        /* tracejado: traço de 10, espaço de 8, a repetir */
+  stroke-linejoin: round;        /* cantos do contorno arredondados */
+  transition: fill 0.2s;         /* quando o fill mudar, muda devagar (0,2 segundos) */
+}
+
+/* Rato por cima (:hover) OU zona escolhida com a tecla Tab (:focus-visible) */
+.zona:hover polygon,
+.zona:focus-visible polygon {
+  fill: rgba(255, 106, 26, 0.25);  /* o interior fica 25% laranja: dá para ver a imagem por baixo */
+  stroke-dasharray: none;          /* o contorno deixa de ser tracejado e fica contínuo */
 }
 
 /* balão que aparece ao passar o rato */
@@ -905,7 +933,8 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   .cartaz, .mapa, .parceiros { padding: 4.5rem 0; }
   .cartaz__grid { grid-template-columns: 1fr; gap: 0.75rem; }   /* 1 cartão por linha */
   .artista h3 { font-size: 2rem; }
-  .mapa__tag text { font-size: 22px; }
+  /* No telemóvel o mapa fica pequeno: etiquetas com letra e espaço menores */
+  .mapa__tag { font-size: 0.65rem; padding: 0.2em 0.6em; }
   .footer__grid { grid-template-columns: 1fr; }
   .faq { padding: 3.5rem 0 4.5rem; }
   .faq__pergunta { padding: 1.1rem 1.25rem; font-size: 0.92rem; }
