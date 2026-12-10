@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Rock in Viseu — um dia inteiro de rock em Viseu, a 10 de dezembro.">
-  <title>Bilhetes | Rock in Viseu 2026</title>
+  <meta name="description" content="Rock in Viseu — um dia inteiro de rock em Viseu, a 15 de janeiro.">
+  <title>Bilhetes | Rock in Viseu 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
@@ -47,7 +47,13 @@
         </ul>
       </nav>
 
-      <a href="index.html" class="logo" aria-label="Rock in Viseu — página inicial">ROCK<span>in</span>VISEU</a>
+      <!-- Marca: logótipo e, por baixo, a data e hora atual (obrigatório em todas as páginas).
+           A <div> junta os dois para ficarem juntos na coluna do meio do cabeçalho. -->
+      <div class="marca">
+        <a href="index.html" class="logo" aria-label="Rock in Viseu — página inicial">ROCK<span>in</span>VISEU</a>
+        <!-- Começa com "--" e o JavaScript escreve a data e a hora a cada segundo -->
+        <p class="relogio" id="relogio">--</p>
+      </div>
 
       <nav class="nav nav--dir" aria-label="Menu direito">
         <ul class="nav__list">
@@ -74,7 +80,7 @@
     <section class="pagina-topo">
       <div class="wrapper">
         <h1>Bilhetes</h1>
-        <p>Escolhe o teu acesso ao Rock in Viseu 2026.</p>
+        <p>Escolhe o teu acesso ao Rock in Viseu 2027.</p>
       </div>
     </section>
 
@@ -83,20 +89,20 @@
         <article class="bilhete" id="geral">
           <h2>Geral</h2>
           <p class="bilhete__preco">35€</p>
-          <ul><li>Acesso a 10 de dezembro</li><li>Acesso ao Palco Viseu</li><li>Zona de restauração</li></ul>
+          <ul><li>Acesso a 15 de janeiro</li><li>Acesso ao Palco Viseu</li><li>Zona de restauração</li></ul>
           <a href="contactos.html" class="btn btn--outline">Comprar</a>
         </article>
         <article class="bilhete bilhete--destaque" id="golden">
           <span class="bilhete__tag">Mais vendido</span>
           <h2>Golden Circle</h2>
           <p class="bilhete__preco">60€</p>
-          <ul><li>Acesso a 10 de dezembro</li><li>Zona junto ao Palco Viseu</li><li>Entrada antecipada</li><li>Pulseira oficial</li></ul>
+          <ul><li>Acesso a 15 de janeiro</li><li>Zona junto ao Palco Viseu</li><li>Entrada antecipada</li><li>Pulseira oficial</li></ul>
           <a href="contactos.html" class="btn">Comprar</a>
         </article>
         <article class="bilhete" id="vip">
           <h2>VIP</h2>
           <p class="bilhete__preco">110€</p>
-          <ul><li>Acesso a 10 de dezembro</li><li>Zona VIP junto ao palco</li><li>Bar e WC exclusivos</li></ul>
+          <ul><li>Acesso a 15 de janeiro</li><li>Zona VIP junto ao palco</li><li>Bar e WC exclusivos</li></ul>
           <a href="contactos.html" class="btn btn--outline">Comprar</a>
         </article>
       </div>
@@ -110,12 +116,12 @@
           <article class="faq__item ativo">
             <h3>
               <button type="button" class="faq__pergunta" aria-expanded="true" aria-controls="faqResp1">
-                <span>Onde posso comprar bilhetes para o Rock in Viseu 2026?</span>
+                <span>Onde posso comprar bilhetes para o Rock in Viseu 2027?</span>
                 <span class="faq__icone" aria-hidden="true">−</span>
               </button>
             </h3>
             <div class="faq__resposta" id="faqResp1">
-              <p>Os bilhetes para o Rock in Viseu 2026 podem ser adquiridos diretamente nesta página de <a href="bilhetes.html#geral">Bilhetes</a>, bem como na bilheteira oficial do recinto no dia 10 de dezembro de 2026 (sujeito a disponibilidade).</p>
+              <p>Os bilhetes para o Rock in Viseu 2027 podem ser adquiridos diretamente nesta página de <a href="bilhetes.html#geral">Bilhetes</a>, bem como na bilheteira oficial do recinto no dia 15 de janeiro de 2026 (sujeito a disponibilidade).</p>
             </div>
           </article>
 
@@ -127,7 +133,7 @@
               </button>
             </h3>
             <div class="faq__resposta" id="faqResp2">
-              <p>Estão disponíveis três modalidades para o dia 10 de dezembro: <strong>Bilhete Geral (35€)</strong> com acesso a ambos os palcos e restauração, <strong>Golden Circle (60€)</strong> com zona junto ao Palco Viseu, entrada antecipada e pulseira oficial, e <strong>VIP (110€)</strong> com zona exclusiva, bar e WC privados.</p>
+              <p>Estão disponíveis três modalidades para o dia 15 de janeiro: <strong>Bilhete Geral (35€)</strong> com acesso ao Palco Viseu e à restauração, <strong>Golden Circle (60€)</strong> com zona junto ao Palco Viseu, entrada antecipada e pulseira oficial, e <strong>VIP (110€)</strong> com zona exclusiva, bar e WC privados.</p>
             </div>
           </article>
 
@@ -139,7 +145,7 @@
               </button>
             </h3>
             <div class="faq__resposta" id="faqResp3">
-              <p>As portas abrem às 17h30 para portadores de bilhete Golden Circle e VIP, e às 18h00 para o público geral. O primeiro concerto arranca às 18h30 no Palco Dão e a noite encerra com os Foo Fighters às 00h00 no Palco Viseu.</p>
+              <p>As portas abrem às 17h30 para portadores de bilhete Golden Circle e VIP, e às 18h00 para o público geral. O primeiro concerto arranca às 19h00 com os Xutos &amp; Pontapés e a noite encerra com os Foo Fighters às 00h00 no Palco Viseu.</p>
             </div>
           </article>
 
@@ -202,8 +208,6 @@
         </ul>
       </nav>
     </div>
-    <!-- Data e hora atual (obrigatório em todas as páginas) -->
-    <p class="wrapper footer__relogio" id="relogio" aria-live="polite">--</p>
     <p class="wrapper footer__copy">&copy; 2026 Rock in Viseu · Projeto académico (cartaz fictício) — Aplicações para a Internet I, ESTGV</p>
   </footer>
 

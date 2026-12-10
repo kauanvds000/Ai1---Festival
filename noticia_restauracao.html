@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Nova zona de restauração do Rock in Viseu 2026 com mais de 20 espaços de street food e produtos da região de Viseu e do Dão.">
-  <title>Nova zona de restauração | Rock in Viseu 2026</title>
+  <meta name="description" content="Nova zona de restauração do Rock in Viseu 2027 com mais de 20 espaços de street food e produtos da região de Viseu e do Dão.">
+  <title>Nova zona de restauração | Rock in Viseu 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
@@ -31,7 +31,7 @@
           <li class="nav__item tem-sub">
             <a href="index.html#mapa" class="nav__link">Mapa</a>
             <ul class="submenu">
-              <li><a href="index.html#mapa">Palcos</a></li>
+              <li><a href="index.html#mapa">Palco Viseu</a></li>
               <li><a href="index.html#mapa">Restauração</a></li>
               <li><a href="index.html#mapa">Loja Oficial</a></li>
             </ul>
@@ -47,7 +47,13 @@
         </ul>
       </nav>
 
-      <a href="index.html" class="logo" aria-label="Rock in Viseu — página inicial">ROCK<span>in</span>VISEU</a>
+      <!-- Marca: logótipo e, por baixo, a data e hora atual (obrigatório em todas as páginas).
+           A <div> junta os dois para ficarem juntos na coluna do meio do cabeçalho. -->
+      <div class="marca">
+        <a href="index.html" class="logo" aria-label="Rock in Viseu — página inicial">ROCK<span>in</span>VISEU</a>
+        <!-- Começa com "--" e o JavaScript escreve a data e a hora a cada segundo -->
+        <p class="relogio" id="relogio">--</p>
+      </div>
 
       <nav class="nav nav--dir" aria-label="Menu direito">
         <ul class="nav__list">
@@ -58,12 +64,8 @@
               <li><a href="contactos.html">Contactos</a></li>
             </ul>
           </li>
-          <li class="nav__item tem-sub">
+          <li class="nav__item">
             <a href="index.html#cartaz" class="nav__link">Agenda</a>
-            <ul class="submenu">
-              <li><a href="index.html#cartaz" data-palco="viseu">Palco Viseu</a></li>
-              <li><a href="index.html#cartaz" data-palco="dao">Palco Dão</a></li>
-            </ul>
           </li>
         </ul>
       </nav>
@@ -87,7 +89,7 @@
             <span>Gastronomia &amp; Recinto</span>
           </p>
           <h1>Nova zona de restauração leva os sabores de Viseu e do Dão ao Rock in Viseu</h1>
-          <p class="artigo__lead">Mais de 20 espaços de street food, produtos regionais e uma área coberta pensada para recarregar energias entre concertos na noite de 10 de dezembro.</p>
+          <p class="artigo__lead">Mais de 20 espaços de street food, produtos regionais e uma área coberta pensada para recarregar energias entre concertos na noite de 15 de janeiro.</p>
         </header>
 
         <!-- Imagem de destaque -->
@@ -98,7 +100,7 @@
 
         <!-- Corpo do artigo -->
         <div class="artigo__corpo">
-          <p>O <strong>Rock in Viseu 2026</strong> não se faz apenas de grandes guitarradas no Palco Viseu e no Palco Dão. Para a edição de <strong>10 de dezembro</strong>, a organização preparou uma zona de restauração completamente renovada, pensada para oferecer variedade, rapidez no serviço e uma verdadeira homenagem à gastronomia da região.</p>
+          <p>O <strong>Rock in Viseu 2027</strong> não se faz apenas de grandes guitarradas no Palco Viseu. Para a edição de <strong>15 de janeiro</strong>, a organização preparou uma zona de restauração completamente renovada, pensada para oferecer variedade, rapidez no serviço e uma verdadeira homenagem à gastronomia da região.</p>
 
           <h2>Mais de 20 espaços de street food com identidade beirã</h2>
           <p>Em parceria com a <strong>Viseu Street Food</strong>, o recinto vai acolher mais de duas dezenas de food trucks e bancas temáticas. A ementa cruza o espírito descontraído dos festivais de rock com ingredientes locais de excelência, incluindo hambúrgueres artesanais com <strong>Queijo Serra da Estrela</strong>, bifanas tradicionais, pregos no bolo do caco, tapas beirãs e doçaria regional.</p>
@@ -113,7 +115,7 @@
         <aside class="artigo__destaque" aria-label="Informações úteis da zona de restauração">
           <h3>Informações úteis</h3>
           <ul>
-            <li><strong>Horário:</strong> 10 de dezembro, das 17h30 às 02h00</li>
+            <li><strong>Horário:</strong> 15 de janeiro, das 17h30 às 02h00</li>
             <li><strong>Localização:</strong> Zona Oeste do recinto (junto à Plateia)</li>
             <li><strong>Oferta:</strong> +20 espaços de street food, opções vegetarianas/sem glúten e produtos do Dão</li>
             <li><strong>Pagamento:</strong> MB WAY, cartão multibanco/contactless e numerário</li>
@@ -170,7 +172,6 @@
         </ul>
       </nav>
     </div>
-    <p class="wrapper footer__relogio" id="relogio" aria-live="polite">--</p>
     <p class="wrapper footer__copy">&copy; 2026 Rock in Viseu &middot; Projeto académico (cartaz fictício) — Aplicações para a Internet I, ESTGV</p>
   </footer>
 

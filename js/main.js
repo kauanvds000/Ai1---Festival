@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', function () {
   /* ---------------------------------------------------------
      1. DATA E HORA ATUAL (Requisito 1c — todas as páginas)
      Obtém a data e hora do sistema do cliente (client-side)
-     e atualiza o elemento #relogio no rodapé a cada segundo.
+     e atualiza o elemento #relogio no cabeçalho, por baixo do logótipo, a cada segundo.
      --------------------------------------------------------- */
   const relogio = document.getElementById('relogio');
 
@@ -30,7 +30,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Coloca a primeira letra do dia da semana em maiúscula
     const dataFormatada = data.charAt(0).toUpperCase() + data.slice(1);
-    relogio.textContent = '🕒 ' + dataFormatada + ' · ' + hora;
+    // Escreve por baixo do logótipo, por exemplo: "Sexta-feira, 15 de janeiro de 2027 · 18:00:00"
+    relogio.textContent = dataFormatada + ' · ' + hora;
   }
 
   if (relogio) {
@@ -41,9 +42,9 @@ document.addEventListener('DOMContentLoaded', function () {
   /* ---------------------------------------------------------
      1b. CONTAGEM DECRESCENTE PARA O FESTIVAL
      Calcula a diferença em milissegundos entre a data atual e
-     o dia do evento (10 de dezembro de 2026 às 18h00).
+     o dia do evento (15 de janeiro de 2027 às 18h00).
      --------------------------------------------------------- */
-  const DATA_FESTIVAL = new Date('2026-12-10T18:00:00');
+  const DATA_FESTIVAL = new Date('2027-01-15T18:00:00');
   const cdDias = document.getElementById('cdDias');
   const cdHoras = document.getElementById('cdHoras');
   const cdMin = document.getElementById('cdMin');
@@ -257,7 +258,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // Só corre se esta página tiver mapa (as outras páginas não têm)
   if (mapa && tooltip) {
 
-    // Percorre as 3 zonas (<g class="zona">) e liga os eventos a cada uma
+    // Percorre as 5 zonas (<g class="zona">) e liga os eventos a cada uma
     document.querySelectorAll('.zona').forEach(function (zona) {
       const nome = zona.dataset.nome;   // lê o atributo data-nome do HTML
 

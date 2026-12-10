@@ -118,6 +118,16 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 }
 .logo span { color: var(--laranja); text-transform: lowercase; margin: 0 0.12em; }
 
+/* Marca: logótipo + relógio, um por baixo do outro, centrados */
+.marca { text-align: center; }
+
+/* data e hora atual, por baixo do logótipo (obrigatório em todas as páginas) */
+.relogio {
+  font-size: 0.75rem;    /* letra pequena, para não competir com o logótipo */
+  color: var(--cinza);   /* cinzento, discreto */
+  margin-top: -0.3rem;   /* encosta ao logótipo (o logótipo tem espaço por baixo) */
+}
+
 .nav__list { display: flex; gap: 0.5rem; }
 .nav--dir .nav__list { justify-content: flex-end; }
 .nav__item { position: relative; }
@@ -497,8 +507,6 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .social a:hover { background: var(--laranja); border-color: var(--laranja); }
 .social a:hover svg { fill: var(--noite); }
 
-/* data e hora atual (obrigatório em todas as páginas) */
-.footer__relogio { color: var(--texto); font-size: 0.9rem; }
 .footer__copy { font-size: 0.8rem; color: var(--cinza); padding-top: 1rem; border-top: 1px solid var(--linha); margin-top: 0.75rem; }
 
 
@@ -786,7 +794,8 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 /* ---------- 11. Telemóvel (ecrãs até 56rem ≈ 900px) ---------- */
 @media (max-width: 56rem) {
   .header__inner { grid-template-columns: 1fr auto; }
-  .logo { grid-column: 1; grid-row: 1; font-size: 1.9rem; }
+  .marca { grid-column: 1; grid-row: 1; text-align: left; }   /* marca à esquerda */
+  .logo { font-size: 1.9rem; }
   .menu-toggle { display: flex; grid-column: 2; grid-row: 1; }
   .mapa-embed { height: 18rem; }
 

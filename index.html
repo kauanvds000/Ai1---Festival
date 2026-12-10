@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Rock in Viseu — um dia inteiro de rock em Viseu, a 10 de dezembro.">
-  <title>Rock in Viseu 2026 | Festival de Música</title>
+  <meta name="description" content="Rock in Viseu — um dia inteiro de rock em Viseu, a 15 de janeiro.">
+  <title>Rock in Viseu 2027 | Festival de Música</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
@@ -28,13 +28,8 @@
 
       <nav class="nav nav--esq" aria-label="Menu esquerdo">
         <ul class="nav__list">
-          <li class="nav__item tem-sub">
+          <li>
             <a href="index.html#mapa" class="nav__link">Mapa</a>
-            <ul class="submenu">
-              <li><a href="index.html#mapa">Palco Viseu</a></li>
-              <li><a href="index.html#mapa">Restauração</a></li>
-              <li><a href="index.html#mapa">Loja Oficial</a></li>
-            </ul>
           </li>
           <li class="nav__item tem-sub">
             <a href="bilhetes.html" class="nav__link">Bilhetes</a>
@@ -47,7 +42,13 @@
         </ul>
       </nav>
 
-      <a href="index.html" class="logo" aria-label="Rock in Viseu — página inicial">ROCK<span>in</span>VISEU</a>
+      <!-- Marca: logótipo e, por baixo, a data e hora atual (obrigatório em todas as páginas).
+           A <div> junta os dois para ficarem juntos na coluna do meio do cabeçalho. -->
+      <div class="marca">
+        <a href="index.html" class="logo" aria-label="Rock in Viseu — página inicial">ROCK<span>in</span>VISEU</a>
+        <!-- Começa com "--" e o JavaScript escreve a data e a hora a cada segundo -->
+        <p class="relogio" id="relogio">--</p>
+      </div>
 
       <nav class="nav nav--dir" aria-label="Menu direito">
         <ul class="nav__list">
@@ -89,7 +90,7 @@
       <!-- Descrição por cima do carrossel -->
       <div class="wrapper intro__texto">
         <article class="intro__desc">
-          <p class="etiqueta">Quinta-feira, 10 de dezembro de 2026</p>
+          <p class="etiqueta">Sexta-feira, 15 de janeiro de 2027</p>
           <h1>Rock in Viseu</h1>
           <p>Um dia inteiro de rock no coração de Viseu. Do fim da tarde até de madrugada, um palco com quatro dos maiores nomes do rock internacional e português.</p>
           <a href="bilhetes.html" class="btn">Comprar bilhete</a>
@@ -190,6 +191,14 @@
               <!-- 8 cantos à volta da área azul (tenda da loja) -->
               <polygon points="775,480 870,410 890,395 1010,390 1100,442 1100,470 870,600 800,560"/>
             </g>
+            <g class="zona" data-nome="Diversões" tabindex="0" aria-label="Diversões">
+              <!-- 9 cantos à volta da área verde-água (roda gigante, carrossel e carrinhos de choque) -->
+              <polygon points="75,378 205,300 250,285 255,200 360,205 365,262 505,340 505,372 290,490"/>
+            </g>
+            <g class="zona" data-nome="Zona VIP" tabindex="0" aria-label="Zona VIP">
+              <!-- 6 cantos à volta da área roxa (deck com sofás e bar) -->
+              <polygon points="862,330 990,262 1140,292 1188,352 1095,410 990,372"/>
+            </g>
           </svg>
 
           <!-- ETIQUETAS com o nome de cada zona.
@@ -203,9 +212,9 @@
           <span class="mapa__tag mapa__tag--destaque" style="left: 48.7%; top: 6.3%;">Palco Viseu</span>
           <span class="mapa__tag mapa__tag--destaque" style="left: 38.7%; top: 63.5%;">Restauração</span>
           <span class="mapa__tag mapa__tag--destaque" style="left: 70.7%; top: 69.4%;">Loja Oficial</span>
-          <!-- Etiquetas escuras = zonas só informativas (sem destaque) -->
-          <span class="mapa__tag" style="left: 22.3%; top: 23.8%;">Diversões</span>
-          <span class="mapa__tag" style="left: 76.6%; top: 31.7%;">Zona VIP</span>
+          <span class="mapa__tag mapa__tag--destaque" style="left: 22.3%; top: 23.8%;">Diversões</span>
+          <span class="mapa__tag mapa__tag--destaque" style="left: 76.6%; top: 31.7%;">Zona VIP</span>
+          <!-- Etiqueta escura = zona só informativa (sem destaque) -->
           <span class="mapa__tag" style="left: 54.7%; top: 88.9%;">Entrada</span>
 
           <!-- Balão com o nome da zona; o JavaScript mostra-o e move-o com o rato -->
@@ -312,8 +321,6 @@
         </ul>
       </nav>
     </div>
-    <!-- Data e hora atual (obrigatório em todas as páginas) -->
-    <p class="wrapper footer__relogio" id="relogio" aria-live="polite">--</p>
     <p class="wrapper footer__copy">&copy; 2026 Rock in Viseu · Projeto académico (cartaz fictício) — Aplicações para a Internet I, ESTGV</p>
   </footer>
 
