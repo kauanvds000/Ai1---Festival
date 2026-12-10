@@ -154,45 +154,39 @@
     <section class="mapa" id="mapa">
       <div class="wrapper">
         <h2 class="titulo">Mapa do recinto</h2>
-        <p class="mapa__intro">Passa o rato pelas zonas assinaladas. Clica no <strong>palco</strong> para comprar o teu bilhete.</p>
+              <p class="mapa__intro">Passa o rato por cima das zonas assinaladas para as destacar.</p>
 
         <div class="mapa__container">
-          <!-- SVG: uma "tela" de desenho por cima da qual pomos as zonas clicáveis.
+          <!-- SVG: uma "tela" de desenho por cima da imagem, onde pomos as zonas.
                viewBox="0 0 1344 756" = o sistema de coordenadas tem as mesmas
                medidas da imagem (1344 px de largura, 756 px de altura).
                Assim, os números dos pontos abaixo são píxeis da imagem.
-               O SVG estica-se com a página (width: 100% no CSS) e tudo lá
-               dentro estica junto, por isso as zonas acompanham sempre a imagem. -->
-          <svg class="mapa__svg" viewBox="0 0 1344 756" role="img" aria-labelledby="mapaTitulo">
-
-            <!-- Título para leitores de ecrã (pessoas cegas); não aparece no ecrã -->
-            <title id="mapaTitulo">Mapa do recinto do Rock in Viseu</title>
+               aria-label = nome do mapa para leitores de ecrã (pessoas cegas).
+               (Usamos aria-label em vez de <title> porque o <title> fazia
+               aparecer um balão branco do navegador ao passar o rato.) -->
+          <svg class="mapa__svg" viewBox="0 0 1344 756" role="img" aria-label="Mapa do recinto do Rock in Viseu">
 
             <!-- A ilustração do recinto, a ocupar o SVG todo:
                  começa no canto (x=0, y=0) e tem o tamanho total -->
             <image href="img/mapa.jpg" x="0" y="0" width="1344" height="756"/>
 
-            <!-- ZONA CLICÁVEL: palco e plateia.
-                 <a> dentro do SVG funciona como um link normal: clicar leva aos bilhetes.
-                 class="zona"         → recebe o estilo das zonas (contorno tracejado)
-                 data-nome="..."      → o JavaScript lê isto para escrever o nome no balão
-                 aria-label="..."     → o que o leitor de ecrã diz em voz alta -->
-            <a href="bilhetes.html" class="zona zona--palco" data-nome="Palco Viseu" aria-label="Palco Viseu — comprar bilhete">
+            <!-- ZONAS COM DESTAQUE: ao passar o rato ficam destacadas e o balão mostra o nome.
+                 <g> = grupo; aqui serve para juntar o polígono e os dados da zona.
+                 class="zona"     → recebe o estilo das zonas (contorno tracejado)
+                 data-nome="..."  → o JavaScript lê isto para escrever o nome no balão
+                 tabindex="0"     → deixa chegar à zona com a tecla Tab (também destaca)
+                 aria-label="..." → o que o leitor de ecrã diz em voz alta -->
+            <g class="zona" data-nome="Palco Viseu" tabindex="0" aria-label="Palco Viseu">
               <!-- polygon = forma fechada que liga os pontos pela ordem.
                    Cada par "x,y" é um canto. O último canto liga-se sozinho ao primeiro.
                    Estes 13 cantos contornam o palco e a plateia (a área laranja da imagem). -->
               <polygon points="470,296 520,255 548,100 600,72 755,72 820,100 825,190 870,212 905,330 860,352 728,442 565,370 575,330"/>
-            </a>
-
-            <!-- ZONAS CLICÁVEIS (ainda sem ação): restauração e loja.
-                 Usamos <g> (grupo) em vez de <a> porque ainda não levam a lado nenhum.
-                 tabindex="0"   → deixa chegar à zona com a tecla Tab
-                 role="button"  → diz ao leitor de ecrã que isto se pode carregar -->
-            <g class="zona zona--restauracao" data-nome="Restauração" tabindex="0" role="button" aria-label="Zona de restauração">
+            </g>
+            <g class="zona" data-nome="Restauração" tabindex="0" aria-label="Restauração">
               <!-- 6 cantos à volta da área amarela (food trucks e mesas) -->
               <polygon points="300,500 535,393 722,462 730,548 625,610 600,640"/>
             </g>
-            <g class="zona zona--loja" data-nome="Loja Oficial" tabindex="0" role="button" aria-label="Loja oficial de roupa">
+            <g class="zona" data-nome="Loja Oficial" tabindex="0" aria-label="Loja Oficial">
               <!-- 8 cantos à volta da área azul (tenda da loja) -->
               <polygon points="775,480 870,410 890,395 1010,390 1100,442 1100,470 870,600 800,560"/>
             </g>
@@ -205,25 +199,25 @@
                left / top em % = posição em relação ao mapa:
                left: 48.7% → 48,7% da largura a partir da esquerda
                top: 6.3%   → 6,3% da altura a partir de cima
-               mapa__tag--clicavel → etiqueta laranja (zona onde se pode clicar) -->
-          <span class="mapa__tag mapa__tag--clicavel" style="left: 48.7%; top: 6.3%;">Palco Viseu</span>
-          <span class="mapa__tag mapa__tag--clicavel" style="left: 38.7%; top: 63.5%;">Restauração</span>
-          <span class="mapa__tag mapa__tag--clicavel" style="left: 70.7%; top: 69.4%;">Loja Oficial</span>
-          <!-- Etiquetas escuras = zonas só informativas (não se clica nelas) -->
+               mapa__tag--destaque → etiqueta laranja (zona que se destaca com o rato) -->
+          <span class="mapa__tag mapa__tag--destaque" style="left: 48.7%; top: 6.3%;">Palco Viseu</span>
+          <span class="mapa__tag mapa__tag--destaque" style="left: 38.7%; top: 63.5%;">Restauração</span>
+          <span class="mapa__tag mapa__tag--destaque" style="left: 70.7%; top: 69.4%;">Loja Oficial</span>
+          <!-- Etiquetas escuras = zonas só informativas (sem destaque) -->
           <span class="mapa__tag" style="left: 22.3%; top: 23.8%;">Diversões</span>
           <span class="mapa__tag" style="left: 76.6%; top: 31.7%;">Zona VIP</span>
           <span class="mapa__tag" style="left: 54.7%; top: 88.9%;">Entrada</span>
 
-          <!-- Balão que aparece ao passar o rato numa zona -->
+          <!-- Balão com o nome da zona; o JavaScript mostra-o e move-o com o rato -->
           <div class="mapa__tooltip" id="mapaTooltip" role="status"></div>
         </div>
-        <p class="mapa__feedback" id="mapaFeedback" aria-live="polite"></p>
 
+        <!-- Legenda das cores das etiquetas -->
         <ul class="mapa__legenda">
-          <li><span class="cor cor--clicavel"></span>Palco Viseu — clica para comprar bilhete</li>
-          <li><span class="cor cor--clicavel"></span>Restauração e Loja Oficial — em breve</li>
+          <li><span class="cor cor--destaque"></span>Passa o rato por cima para destacar</li>
           <li><span class="cor cor--fixo"></span>Outras zonas</li>
         </ul>
+        
       </div>
     </section>
 

@@ -245,72 +245,54 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  /* ---------------------------------------------------------
+    /* ---------------------------------------------------------
      5. MAPA INTERATIVO DO RECINTO (SVG)
-     Apresenta um balão informativo (tooltip) que acompanha o
-     cursor ao passar pelas zonas clicáveis do recinto.
+     Ao passar o rato por uma zona, aparece um balão (tooltip)
+     só com o nome da zona, que acompanha o cursor.
+     O destaque da zona (cor e contorno) é feito no CSS (:hover).
      --------------------------------------------------------- */
-  const mapa = document.querySelector('.mapa__container');
-  const tooltip = document.getElementById('mapaTooltip');
-  const feedbackMapa = document.getElementById('mapaFeedback');
+  const mapa = document.querySelector('.mapa__container');   // caixa à volta do mapa
+  const tooltip = document.getElementById('mapaTooltip');     // o balão
 
+  // Só corre se esta página tiver mapa (as outras páginas não têm)
   if (mapa && tooltip) {
-    const TEXTOS = {
-      'Palco Viseu': 'Clica para comprar bilhete',
-      'Restauração': 'Ementas disponíveis em breve',
-      'Loja Oficial': 'Loja online disponível em breve'
-    };
 
+    // Percorre as 3 zonas (<g class="zona">) e liga os eventos a cada uma
     document.querySelectorAll('.zona').forEach(function (zona) {
-      const nome = zona.dataset.nome;
+      const nome = zona.dataset.nome;   // lê o atributo data-nome do HTML
 
-      // Mostra o tooltip ao entrar com o rato na zona
+      // Rato entra na zona: escreve o nome no balão e mostra-o
       zona.addEventListener('mouseenter', function () {
-        tooltip.innerHTML = '<strong>' + nome + '</strong> · ' + TEXTOS[nome];
-        tooltip.classList.add('visivel');
+        tooltip.textContent = nome;          // textContent = só texto (mais seguro que innerHTML)
+        tooltip.classList.add('visivel');    // a classe "visivel" põe opacity: 1 no CSS
       });
 
-      // Atualiza a posição relativa do tooltip conforme o movimento do rato
+      // Rato mexe-se dentro da zona: o balão segue o cursor
       zona.addEventListener('mousemove', function (e) {
-        const caixa = mapa.getBoundingClientRect();
-        tooltip.style.left = (e.clientX - caixa.left) + 'px';
+        const caixa = mapa.getBoundingClientRect();          // posição do mapa no ecrã
+        tooltip.style.left = (e.clientX - caixa.left) + 'px'; // posição do rato DENTRO do mapa
         tooltip.style.top = (e.clientY - caixa.top) + 'px';
       });
 
+      // Rato sai da zona: esconde o balão
       zona.addEventListener('mouseleave', function () {
         tooltip.classList.remove('visivel');
       });
 
-      // Suporte para navegação por teclado (acessibilidade)
+      // Teclado: ao chegar à zona com Tab, mostra o balão no centro da zona
       zona.addEventListener('focus', function () {
         const caixaMapa = mapa.getBoundingClientRect();
         const caixaZona = zona.getBoundingClientRect();
-        tooltip.innerHTML = '<strong>' + nome + '</strong> · ' + TEXTOS[nome];
+        tooltip.textContent = nome;
         tooltip.style.left = (caixaZona.left - caixaMapa.left + caixaZona.width / 2) + 'px';
         tooltip.style.top = (caixaZona.top - caixaMapa.top) + 'px';
         tooltip.classList.add('visivel');
       });
 
+      // Teclado: ao sair da zona (Tab para a seguinte), esconde o balão
       zona.addEventListener('blur', function () {
         tooltip.classList.remove('visivel');
       });
-
-      // Para zonas informativas sem hiperligação (Restauração e Loja Oficial)
-      if (!zona.matches('a')) {
-        const mostrarFeedback = function () {
-          if (feedbackMapa) {
-            feedbackMapa.textContent = nome + ': ' + TEXTOS[nome] + '.';
-          }
-        };
-
-        zona.addEventListener('click', mostrarFeedback);
-        zona.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            mostrarFeedback();
-          }
-        });
-      }
     });
   }
 });

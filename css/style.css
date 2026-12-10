@@ -354,14 +354,12 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   pointer-events: none;               /* o rato "atravessa" a etiqueta, para não
                                          bloquear o hover da zona que está por baixo */
 }
+/* Etiqueta das zonas com destaque: laranja com texto escuro */
+.mapa__tag--destaque { background: var(--laranja); color: var(--noite); }
 
-/* Etiqueta das zonas clicáveis: laranja com texto escuro */
-.mapa__tag--clicavel { background: var(--laranja); color: var(--noite); }
 
-
-/* ---------- Zonas clicáveis do mapa ---------- */
+/* ---------- Zonas do mapa com destaque ---------- */
 .zona {
-  cursor: pointer;   /* o cursor vira "mãozinha" ao passar por cima */
   outline: none;     /* tira o contorno azul que o browser põe por defeito
                         (o nosso efeito de foco está mais abaixo) */
 }
@@ -375,13 +373,14 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   stroke-width: 3;               /* grossura do contorno: 3 píxeis */
   stroke-dasharray: 10 8;        /* tracejado: traço de 10, espaço de 8, a repetir */
   stroke-linejoin: round;        /* cantos do contorno arredondados */
-  transition: fill 0.2s;         /* quando o fill mudar, muda devagar (0,2 segundos) */
+  transition: fill 0.2s, stroke-width 0.2s;   /* fill e grossura mudam devagar (0,2 s) */
 }
 
-/* Rato por cima (:hover) OU zona escolhida com a tecla Tab (:focus-visible) */
+/* DESTAQUE: rato por cima (:hover) OU zona escolhida com a tecla Tab (:focus-visible) */
 .zona:hover polygon,
 .zona:focus-visible polygon {
-  fill: rgba(255, 106, 26, 0.25);  /* o interior fica 25% laranja: dá para ver a imagem por baixo */
+  fill: rgba(255, 106, 26, 0.35);  /* o interior fica 35% laranja: dá para ver a imagem por baixo */
+  stroke-width: 5;                 /* contorno mais grosso */
   stroke-dasharray: none;          /* o contorno deixa de ser tracejado e fica contínuo */
 }
 
@@ -401,12 +400,12 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   transition: opacity 0.15s;
 }
 .mapa__tooltip.visivel { opacity: 1; }
-.mapa__tooltip strong { color: var(--laranja); }
+
 
 .mapa__legenda { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 1.25rem; color: var(--cinza); font-size: 0.9rem; }
 .mapa__legenda li { display: flex; align-items: center; gap: 0.5rem; }
 .cor { width: 0.9rem; height: 0.9rem; border-radius: 0.2rem; }
-.cor--clicavel { background: var(--laranja); }
+.cor--destaque { background: var(--laranja); }
 .cor--fixo { background: var(--noite); border: 1px solid var(--cinza); }
 
 
