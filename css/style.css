@@ -284,6 +284,11 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 /* ---------- 6. Secção 2 — Cartaz (cartões com foto) ---------- */
 .cartaz { background: var(--azul); text-align: center; }
 .cartaz .titulo { margin-bottom: 2.5rem; }
+.cartaz__intro {
+  color: var(--cinza);          /* cinzento do texto secundário, mais discreto que o título */
+  max-width: 40rem;             /* limita a largura para as linhas não ficarem compridas */
+  margin: -1.5rem auto 2.5rem;  /* cima: junta ao título; lados: centra; baixo: afasta dos cartões */
+}
 
 .cartaz__grid {
   display: grid;
